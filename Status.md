@@ -29,6 +29,7 @@ work that makes it correct.
 | Entry | Where | Size |
 |---|---|---|
 | Three comments describe things that no longer exist | `schedule.ps1`, `index.html`, `build_data.py` | small |
+| The mockup mechanism is documented but cannot run under its own server | `serve.py`, `PROJECT.md §2` | small — a decision, not a fix |
 
 ### The worldstate is already cached, and barely read
 
