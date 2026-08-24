@@ -32,17 +32,14 @@ work that makes it correct.
 
 ### The worldstate is already cached, and barely read
 
-| Entry | What it unlocks | Size |
-|---|---|---|
-| The worldstate publishes far more than the two fields we read | stage counts, bounty levels, `minMR`, real bounty names | large — parent of the two below |
-| Read each bounty's rotation letter directly — the worldstate already says it | one node's Aya today, correctness always | session |
-| Baro's actual stock is published, and never read | *back in 6 days* on the label; what he is really selling | session |
+**Mostly read now.** The sweep of 2026-08-24 took the rotation letter per tier, the
+stage counts and the bounty levels; `PROJECT.md §7` records what that corrected.
+What is left of the entry is two fields and a warning about one of them.
 
-One more sits under **Settled** and should not be read as closed: *Enemy levels are
-missing for 31% of live-relic nodes* is marked **[partly reopened]**, and the
-reopened half is free — all 13 bounty nodes still carry `lvl: null` (verified
-2026-08-24) while both the worldstate and our own node names give the numbers, so
-bounties lose every level tie-break by default. Same sweep, same sitting.
+| Entry | What is left | Size |
+|---|---|---|
+| The worldstate publishes far more than the two fields we read | `type` (with a trap in it) and `rewardPoolDrops` as a cross-check | session |
+| Baro's actual stock is published, and never read | *back in 6 days* on the label; what he is really selling | session |
 
 ### Model and ranking
 
@@ -87,9 +84,11 @@ bounties lose every level tie-break by default. Same sweep, same sitting.
 
 The availability precedence asks for something that is **already true** — see its
 entry. *Conditioning the fissure bonus on a live fissure* is **[settled]** against.
-Six answered questions sit under **Settled**, five of them closed and the sixth
-partly reopened as noted above. Four wiki edits sit under **Should be fixed on the
-wiki, not here** — those are edits to `wiki.warframe.com`, not to this repository.
+Six answered questions sit under **Settled**; the one that was partly reopened had
+its open half closed on 2026-08-24, and what remains of it is a note explaining why
+Railjack levels are absent on purpose. Four wiki edits sit under **Should be fixed
+on the wiki, not here** — those are edits to `wiki.warframe.com`, not to this
+repository.
 
 ---
 
