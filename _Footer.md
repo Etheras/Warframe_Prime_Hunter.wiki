@@ -1,0 +1,1 @@
+_Generated from [the repository](https://github.com/Etheras/Warframe_Prime_Hunter) by [`tools/wiki.py`](https://github.com/Etheras/Warframe_Prime_Hunter/blob/main/tools/wiki.py). Edits made here are overwritten — change the source and the wiki follows._

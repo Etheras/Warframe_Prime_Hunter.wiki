@@ -1,0 +1,130 @@
+# Keeping it current
+
+> **This page is generated.** It is assembled from [`README.md`](https://github.com/Etheras/Warframe_Prime_Hunter/blob/main/README.md) in the repository by [`tools/wiki.py`](https://github.com/Etheras/Warframe_Prime_Hunter/blob/main/tools/wiki.py) and rewritten on every full build.
+>
+> **Edits made here are overwritten.** Change the source file and open a
+> pull request instead — that way one fact has one home.
+
+## Keeping it up to date
+
+The data comes from Digital Extremes' official drop tables and item lists, so it
+needs a refresh when the game changes — a new Prime, an unvaulting, or a new Prime
+Resurgence rotation (those change every 28 days).
+
+### By hand
+
+On Windows, double-click `refresh-data.cmd`. On any platform:
+
+```bash
+python tools/build_data.py --if-changed
+```
+
+Then reload the page in your browser. `--if-changed` rewrites the data files only
+when something actually differs, so it is cheap to run often.
+
+### Automatically — Windows
+
+Right-click `tools\schedule.ps1` → **Run with PowerShell**, or run this in a terminal:
+
+```bash
+powershell -ExecutionPolicy Bypass -File tools\schedule.ps1
+```
+
+That sets up a Windows scheduled task that checks **every ten minutes**. When
+nothing has changed it sends four small requests — each one asking only for what it
+does not already have, so the usual answer is "nothing new" and no data at all —
+then rebuilds from what is on disk in about a second and a half. A full download
+only happens when Digital Extremes actually publish something.
+
+Ten minutes rather than daily because of the **fissures**: the planner marks which
+of the places it is sending you is a fissure right now, and only ever marks ones
+that have not expired. A fissure runs an hour or two, so those badges are exactly as
+fresh as this task — every ten minutes they are as good as live, daily there are
+never any.
+
+That is well inside what the source asks for. The fissure list is served with a
+two-minute cache lifetime of its own, so this asks five times *less* often than the
+API is happy to answer, and asks conditionally on top of that.
+
+While the page is open it re-reads the fissure list on the same ten minutes, from
+this site and nowhere else, so a tab you left open in the morning is still right
+after lunch without a reload.
+
+Only the scheduling is Windows-specific — the build itself runs anywhere.
+
+Useful variations:
+
+```bash
+powershell -ExecutionPolicy Bypass -File tools\schedule.ps1 -Time 08:00
+```
+
+```bash
+powershell -ExecutionPolicy Bypass -File tools\schedule.ps1 -EveryMinutes 30
+```
+
+```bash
+powershell -ExecutionPolicy Bypass -File tools\schedule.ps1 -EveryHours 8
+```
+
+```bash
+powershell -ExecutionPolicy Bypass -File tools\schedule.ps1 -Remove
+```
+
+### Automatically — macOS and Linux
+
+Same job, installed into `cron`:
+
+```bash
+./tools/schedule.sh
+```
+
+It takes the same options — `--every-minutes 30`, `--every 8` (hours), `--at 07:30`,
+`--remove`, and `--show` to print the crontab line without installing it.
+
+No account, no API key, and no AI involved — it just reads the official data files
+and rebuilds the list.
+
+---
+
+## Taking it with you
+
+### One file you can copy anywhere
+
+> The single file carries **both** the collection and the planner — the tabs switch
+> between them in place instead of navigating. It does go back to CDN artwork, since
+> local image files cannot travel inside one `.html`.
+
+```bash
+python tools/bundle.py
+```
+
+Creates `dist/warframe-prime-hunter.html` — the entire site squeezed into a single 1.6 MB file
+with the styling, code and data all inside it. Copy it to a USB stick, email it to
+yourself, or open it on a machine with no Python at all. Just double-click it.
+
+Only the item pictures still load from the internet; without a connection you get a
+placeholder diamond and everything else works normally.
+
+Rebuild it whenever you refresh the data.
+
+### Putting it online
+
+Because it's a plain static site, it can live on **GitHub Pages** for free — which
+means you can check your collection from your phone while you're in a mission.
+See *Publishing to GitHub* below.
+
+This repository is public and carries the workflow that does it, so it publishes to
+<https://etheras.github.io/Warframe_Prime_Hunter/> and rebuilds itself daily. Your
+collection does not travel with it: ticks live in whichever browser you are using,
+so the phone and the desktop keep separate tallies unless you move a **Backup**
+between them.
+
+> **The Pages source has to be *GitHub Actions*, not *Deploy from a branch*.** This
+> is the one setting that looks optional and is not. The dataset is deliberately
+> never committed (see below), so a branch build serves the repo exactly as it
+> stands — `index.html` loads, `data/prime-data.js` 404s, and every visitor gets
+> *"No data yet. Double-click refresh-data.cmd"*, which is useless advice to give
+> someone reading your site on their phone. Only the workflow has a dataset to
+> publish, because it builds one. Set it under **Settings → Pages → Source**.
+
+---
