@@ -45,6 +45,7 @@ What is left of the entry is two fields and a warning about one of them.
 
 | Entry | Size |
 |---|---|
+| A run's fixed cost is not priced, so Capture wins everything | session — measured, and the largest known distortion |
 | Several of those modes are not round-based at all | session |
 | Our four invented "mission types" leak into the ranking | session |
 | What the misses are worth, in Ducats | session |
@@ -85,7 +86,9 @@ of a worklist, not of the click, and worth deciding on its own merits.
 ### Not work
 
 The availability precedence asks for something that is **already true** — see its
-entry. *Conditioning the fissure bonus on a live fissure* is **[settled]** against.
+entry. *Conditioning the fissure bonus on a live fissure* was **[settled] against**
+and then done anyway on 2026-08-24, at the owner's direction — the entry is gone
+and `PROJECT.md §7` records both the reversal and what it cost.
 Six answered questions sit under **Settled**; the one that was partly reopened had
 its open half closed on 2026-08-24, and what remains of it is a note explaining why
 Railjack levels are absent on purpose. Four wiki edits sit under **Should be fixed
