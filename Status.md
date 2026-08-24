@@ -54,7 +54,6 @@ What is left of the entry is two fields and a warning about one of them.
 
 | Entry | Size |
 |---|---|
-| The planner can only be ranked one way | session |
 | A Mastery Rank field in the header | session |
 | A priority flag on the farm list | session |
 | A part you cannot reach still reads as one you can | session — hypothetical on today's data |
@@ -65,9 +64,12 @@ What is left of the entry is two fields and a warning about one of them.
 
 ### One refactor
 
-| Entry | Size |
-|---|---|
-| The two pages own the same state, and have already drifted twice | large |
+Done on 2026-08-24 — the three slices of state moved into `shared.js` and both
+drifts it had cost went with them (`PROJECT.md §7`). One residue, deliberately
+left: the planner's wishlist lists only the parts you are missing, so a completed
+part's button leaves the list and the counter has nowhere to wrap. Correcting a
+mis-click there still means opening the item on the collection page — a property
+of a worklist, not of the click, and worth deciding on its own merits.
 
 ### Cannot be finished today — and why
 
