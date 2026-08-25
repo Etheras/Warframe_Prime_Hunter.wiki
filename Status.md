@@ -22,11 +22,10 @@ is currently wrong on screen"* until they were checked. A third — both Onslaug
 nodes ranked at exactly twice their true rate — was found and **fixed** the same
 day; `PROJECT.md §7` has the reasoning.
 
-- The planner runs an **endless-mission optimiser over missions that are not
-  endless**: 28 of the 38 live `Caches` nodes are costed at six caches and 6 of the
-  21 live `Spy` nodes at four vaults, against three of each. The row then prints
-  *"Worth staying six rounds"* for a run that ends after three. Entry: *Several of
-  those modes are not round-based at all*.
+- ~~The planner runs an endless-mission optimiser over missions that are not
+  endless.~~ **Fixed 2026-08-25** — `FIXED_LENGTH`, `PROJECT.md §7`. What is left
+  is a browser pass and one consequence: entry *What is left of the fixed-length
+  fix*.
 - The *Still needed* panel counts relics the reader's own switches have turned off.
   Live today on all three **Lex Prime** parts. Entry: *A part you cannot reach
   still reads as one you can*, whose own correction claimed the opposite.
@@ -47,7 +46,6 @@ the run-mode table and the fissure section — plus a new focus rule in `STYLE.m
 | Entry | Where | Size |
 |---|---|---|
 | Two comments describe things that no longer exist | `index.html`, `build_data.py` | small |
-| The mockup mechanism is documented but cannot run under its own server | `serve.py`, `README.md` | small — a decision, not a fix |
 | `npm test` silently drops a whole suite | `package.json` | small |
 
 ### The worldstate is already cached, and barely read
@@ -81,7 +79,6 @@ What is left of the entry is two fields and a warning about one of them.
 | The endless-fissure bonus is only stated on the collecting side | small |
 | The Railjack opt-in gate stands in front of your only option | small |
 | The node list is the top eight and a hover, not a table | small |
-| The meta line is now 6.68:1, and the floor is 7:1 | small — a decision, not a fix |
 
 ### One refactor
 
@@ -98,11 +95,8 @@ of a worklist, not of the click, and worth deciding on its own merits.
 |---|---|
 | Plague Star and Profit-Taker are the same shape, modelled two ways | Plague Star to run |
 | The Ghoul and Plague Star detection has never seen a live event | either event to run — the `tag` half can be done now |
-| Void Traces: the exchange rate that would let them be scored | one answer from the player: *are you trace-limited?* |
-| Expected openings for everything, not for the worst one | the line above — the same trade decides its sign |
-| Radiant or Intact is all a recruiting-chat squad can agree on | a decision about a third sidebar option |
+| Expected openings for everything, not for the worst one | nothing — *are you trace-limited?* was answered at 500 on 2026-08-25; this is now ordinary work |
 | Nine rotation-bearing mission types are still unverified | wiki checking; tedious, not blocked |
-| Several of those modes are not round-based at all | the two mapping questions in the row above — **measured, and wrong on screen** in the meantime: 59 of 242 live nodes |
 
 ### Not work
 
