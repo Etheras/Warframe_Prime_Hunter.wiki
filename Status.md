@@ -23,9 +23,9 @@ nodes ranked at exactly twice their true rate — was found and **fixed** the sa
 day; `PROJECT.md §7` has the reasoning.
 
 - ~~The planner runs an endless-mission optimiser over missions that are not
-  endless.~~ **Fixed 2026-08-25** — `FIXED_LENGTH`, `PROJECT.md §7`. What is left
-  is a browser pass and one consequence: entry *What is left of the fixed-length
-  fix*.
+  endless.~~ **Fixed 2026-08-25** and verified in the browser — `FIXED_LENGTH`,
+  `PROJECT.md §7`. What is left is that Spy nodes are never on screen to be
+  looked at: entry *Spy and Caches nodes never appear on either page*.
 - The *Still needed* panel counts relics the reader's own switches have turned off.
   Live today on all three **Lex Prime** parts. Entry: *A part you cannot reach
   still reads as one you can*, whose own correction claimed the opposite.
