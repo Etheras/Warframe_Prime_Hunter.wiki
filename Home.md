@@ -38,7 +38,7 @@ that an assistant helped with; it is the other way round.
 Read it with that in mind. What follows is what the project actually does about
 it, rather than a disclaimer that ends the sentence:
 
-- **Everything is checked by running it.** 316 automated tests, including
+- **Everything is checked by running it.** 317 automated tests, including
   browser tests against the real pages, and the reasoning behind each design
   decision is written down in [`PROJECT.md`](https://github.com/Etheras/Warframe_Prime_Hunter/blob/main/PROJECT.md) rather than left in a
   chat log. Where a rule exists, the incident that caused it is recorded.

@@ -16,20 +16,39 @@ further down, where the reasoning lives.
 **session** is an afternoon including the test, **large** touches the pipeline, the
 payload and both pages.
 
-**Nothing is currently wrong on screen.** This list opened with seven entries that
-were; they shipped later the same day and have been deleted rather than ticked,
-with the reasoning in `PROJECT.md §7` — *A part can be a whole Prime*,
-*Availability buckets*, *Profit-Taker is four places*, *Nodes that are the same bet
-are one row*, the run-mode table and the fissure section — plus a new focus rule in
-`STYLE.md §6`. What is left below is work that makes the app better rather than
-work that makes it correct.
+**Two things are currently wrong on screen**, both found on 2026-08-25 and both
+measured against that day's build or the one before. This paragraph said *"Nothing
+is currently wrong on screen"* until they were checked. A third — both Onslaught
+nodes ranked at exactly twice their true rate — was found and **fixed** the same
+day; `PROJECT.md §7` has the reasoning.
+
+- The planner runs an **endless-mission optimiser over missions that are not
+  endless**: 28 of the 38 live `Caches` nodes are costed at six caches and 6 of the
+  21 live `Spy` nodes at four vaults, against three of each. The row then prints
+  *"Worth staying six rounds"* for a run that ends after three. Entry: *Several of
+  those modes are not round-based at all*.
+- The *Still needed* panel counts relics the reader's own switches have turned off.
+  Live today on all three **Lex Prime** parts. Entry: *A part you cannot reach
+  still reads as one you can*, whose own correction claimed the opposite.
+
+All three were the same family: **a round is not a universal unit of effort**, the
+heading two of them sit under. The unit the ranking divides by was assumed in three
+different ways and checked in none — one is now checked, and the two below are the
+rest of it.
+
+The seven entries this list opened with were genuinely wrong on screen; they
+shipped later the same day and have been deleted rather than ticked, with the
+reasoning in `PROJECT.md §7` — *A part can be a whole Prime*, *Availability
+buckets*, *Profit-Taker is four places*, *Nodes that are the same bet are one row*,
+the run-mode table and the fissure section — plus a new focus rule in `STYLE.md §6`.
 
 ### Sentences that are no longer true
 
 | Entry | Where | Size |
 |---|---|---|
-| Three comments describe things that no longer exist | `schedule.ps1`, `index.html`, `build_data.py` | small |
-| The mockup mechanism is documented but cannot run under its own server | `serve.py`, `PROJECT.md §2` | small — a decision, not a fix |
+| Two comments describe things that no longer exist | `index.html`, `build_data.py` | small |
+| The mockup mechanism is documented but cannot run under its own server | `serve.py`, `README.md` | small — a decision, not a fix |
+| `npm test` silently drops a whole suite | `package.json` | small |
 
 ### The worldstate is already cached, and barely read
 
@@ -47,7 +66,7 @@ What is left of the entry is two fields and a warning about one of them.
 | Entry | Size |
 |---|---|
 | A run's fixed cost is not priced, so Capture wins everything | session — measured, and the largest known distortion |
-| Several of those modes are not round-based at all | session |
+| `RUN_OVERHEAD` is two *rewards* on a node where a reward is two zones | small — no effect today, left open on purpose |
 | Our four invented "mission types" leak into the ranking | session |
 | What the misses are worth, in Ducats | session |
 | A concentrated farm finishes a relic sooner than a diluted one | session — needs a size chosen by hand |
@@ -58,7 +77,7 @@ What is left of the entry is two fields and a warning about one of them.
 |---|---|
 | A Mastery Rank field in the header | session |
 | A priority flag on the farm list | session |
-| A part you cannot reach still reads as one you can | session — hypothetical on today's data |
+| A part you cannot reach still reads as one you can | session — **live on three Lex Prime parts today**, not hypothetical |
 | The endless-fissure bonus is only stated on the collecting side | small |
 | The Railjack opt-in gate stands in front of your only option | small |
 | The node list is the top eight and a hover, not a table | small |
@@ -83,6 +102,7 @@ of a worklist, not of the click, and worth deciding on its own merits.
 | Expected openings for everything, not for the worst one | the line above — the same trade decides its sign |
 | Radiant or Intact is all a recruiting-chat squad can agree on | a decision about a third sidebar option |
 | Nine rotation-bearing mission types are still unverified | wiki checking; tedious, not blocked |
+| Several of those modes are not round-based at all | the two mapping questions in the row above — **measured, and wrong on screen** in the meantime: 59 of 242 live nodes |
 
 ### Not work
 
