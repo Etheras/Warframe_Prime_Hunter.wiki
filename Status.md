@@ -76,21 +76,6 @@ ranking divides by means the same thing on every row.
 | The Void Trace cap past rank 30 is our extrapolation, not the wiki's | small — an unchecked number already on screen |
 | A priority flag on the farm list | session |
 
-### Build, serving and publishing
-
-**Added 2026-08-26**, from an outside security review re-checked against the code,
-and **almost entirely shipped the same day**. Eleven of the twelve entries are gone
-and their reasoning is in `PROJECT.md §7`, along with two findings that were
-examined and declined.
-
-One is left, and it is the only one of the twelve that is a decision rather than a
-repair — it needs an answer for the standalone bundle as well as for the published
-site, and those are not obviously the same answer.
-
-| Entry | Size |
-|---|---|
-| The published site has no CSP, and a meta tag is the only one Pages will take | small — but decide the standalone's policy at the same time |
-
 ### One refactor
 
 Done on 2026-08-24 — the three slices of state moved into `shared.js` and both
@@ -106,7 +91,7 @@ of a worklist, not of the click, and worth deciding on its own merits.
 |---|---|
 | Plague Star and Profit-Taker are the same shape, modelled two ways | Plague Star to run |
 | The Ghoul and Plague Star detection has never seen a live event | either event to run — the `tag` half can be done now |
-| Expected openings for everything, not for the worst one | nothing — *are you trace-limited?* was answered at 500 on 2026-08-25; this is now ordinary work |
+| Expected openings for everything, not for the worst one — measured, and it costs traces | nothing — *are you trace-limited?* was answered at 500 on 2026-08-25; this is now ordinary work |
 
 *Nine rotation-bearing mission types* used to sit in this table waiting on "wiki
 checking; tedious, not blocked". **The wiki checking was done on 2026-08-26** and
