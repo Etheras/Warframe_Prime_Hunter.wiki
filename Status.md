@@ -32,9 +32,8 @@ either page rendered**. The planner's ranking can now be expanded in place, whic
 puts all 92 places on screen — Elite Sanctuary Onslaught at #38, and Pago and Bode
 the first Spy nodes either page has ever shown.
 
-**The collection drawer still caps at eight with no way out**, which is the same
-defect one page over. Entry: *The collection drawer has no way past its eight
-spots*.
+**Both lists can now be seen whole** — the drawer got the same treatment the same
+day, so Spy nodes and the pre-refined eleven are reachable on either page.
 
 ### The worldstate is already cached, and barely read
 
@@ -63,8 +62,6 @@ What is left of the entry is two fields and a warning about one of them.
 |---|---|
 | A Mastery Rank field in the header | session |
 | A priority flag on the farm list | session |
-| The endless-fissure bonus is only stated on the collecting side | small |
-| The collection drawer has no way past its eight spots | small — the planner's half shipped 2026-08-25 |
 
 ### One refactor
 
