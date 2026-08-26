@@ -76,6 +76,21 @@ ranking divides by means the same thing on every row.
 | The Void Trace cap past rank 30 is our extrapolation, not the wiki's | small — an unchecked number already on screen |
 | A priority flag on the farm list | session |
 
+### Build, serving and publishing
+
+**Added 2026-08-26**, from an outside security review re-checked against the code,
+and **almost entirely shipped the same day**. Eleven of the twelve entries are gone
+and their reasoning is in `PROJECT.md §7`, along with two findings that were
+examined and declined.
+
+One is left, and it is the only one of the twelve that is a decision rather than a
+repair — it needs an answer for the standalone bundle as well as for the published
+site, and those are not obviously the same answer.
+
+| Entry | Size |
+|---|---|
+| The published site has no CSP, and a meta tag is the only one Pages will take | small — but decide the standalone's policy at the same time |
+
 ### One refactor
 
 Done on 2026-08-24 — the three slices of state moved into `shared.js` and both
