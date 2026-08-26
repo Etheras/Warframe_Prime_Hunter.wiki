@@ -16,37 +16,25 @@ further down, where the reasoning lives.
 **session** is an afternoon including the test, **large** touches the pipeline, the
 payload and both pages.
 
-**Two things are currently wrong on screen**, both found on 2026-08-25 and both
-measured against that day's build or the one before. This paragraph said *"Nothing
-is currently wrong on screen"* until they were checked. A third — both Onslaught
-nodes ranked at exactly twice their true rate — was found and **fixed** the same
-day; `PROJECT.md §7` has the reasoning.
+**Nothing is currently wrong on screen**, as of 2026-08-25 — but treat that as a
+claim to re-check rather than one to trust. It read exactly this on 2026-08-24 and
+a sweep the next day found two things that were, one of them live on three parts.
 
-- ~~The planner runs an endless-mission optimiser over missions that are not
-  endless.~~ **Fixed 2026-08-25** and verified in the browser — `FIXED_LENGTH`,
-  `PROJECT.md §7`. What is left is that Spy nodes are never on screen to be
-  looked at: entry *Spy and Caches nodes never appear on either page*.
-- The *Still needed* panel counts relics the reader's own switches have turned off.
-  Live today on all three **Lex Prime** parts. Entry: *A part you cannot reach
-  still reads as one you can*, whose own correction claimed the opposite.
+Four defects shipped that day and their entries are gone, with the reasoning in
+`PROJECT.md §7`: both Onslaught nodes ranked at twice their true rate; 38 live
+nodes costed as endless when they are not; the *Still needed* panel counting
+relics the reader's own switches had turned off; and an opt-in gate standing in
+front of the only route six Primes have.
 
-All three were the same family: **a round is not a universal unit of effort**, the
-heading two of them sit under. The unit the ranking divides by was assumed in three
-different ways and checked in none — one is now checked, and the two below are the
-rest of it.
+That family is closed. The last of it was not a wrong number but an unreachable
+one: **Spy nodes and the eleven pre-refined nodes never appeared in the rows
+either page rendered**. The planner's ranking can now be expanded in place, which
+puts all 92 places on screen — Elite Sanctuary Onslaught at #38, and Pago and Bode
+the first Spy nodes either page has ever shown.
 
-The seven entries this list opened with were genuinely wrong on screen; they
-shipped later the same day and have been deleted rather than ticked, with the
-reasoning in `PROJECT.md §7` — *A part can be a whole Prime*, *Availability
-buckets*, *Profit-Taker is four places*, *Nodes that are the same bet are one row*,
-the run-mode table and the fissure section — plus a new focus rule in `STYLE.md §6`.
-
-### Sentences that are no longer true
-
-| Entry | Where | Size |
-|---|---|---|
-| Two comments describe things that no longer exist | `index.html`, `build_data.py` | small |
-| `npm test` silently drops a whole suite | `package.json` | small |
+**The collection drawer still caps at eight with no way out**, which is the same
+defect one page over. Entry: *The collection drawer has no way past its eight
+spots*.
 
 ### The worldstate is already cached, and barely read
 
@@ -75,10 +63,8 @@ What is left of the entry is two fields and a warning about one of them.
 |---|---|
 | A Mastery Rank field in the header | session |
 | A priority flag on the farm list | session |
-| A part you cannot reach still reads as one you can | session — **live on three Lex Prime parts today**, not hypothetical |
 | The endless-fissure bonus is only stated on the collecting side | small |
-| The Railjack opt-in gate stands in front of your only option | small |
-| The node list is the top eight and a hover, not a table | small |
+| The collection drawer has no way past its eight spots | small — the planner's half shipped 2026-08-25 |
 
 ### One refactor
 
