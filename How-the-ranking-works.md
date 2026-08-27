@@ -15,7 +15,7 @@ when there is no time, and cracked in bulk at the weekend.
 
 | | Ranks on | Knows nothing about |
 |---|---|---|
-| **Where to go** | wanted relics per objective | what a relic turns into once opened |
+| **Where to go** | wanted relics per reward | what a relic turns into once opened |
 | **How to crack them** | openings to finish the relic | where the relic came from |
 
 Each heading says which quantity it ranks on, because two lists side by side with
@@ -40,7 +40,7 @@ Two consequences worth knowing:
   says `halved`. A judgement may move the ranking, never the fact.
 
 **Which of the two you are ranked on is now a control**, added 2026-08-24. Both
-count wanted relics and differ only in what they divide by — per objective (or per
+count wanted relics and differ only in what they divide by — per reward (or per
 minute once effort weights are given) against per run, cost ignored. They disagree
 whenever a long run is worth going on with, and the reordering is not subtle: on a
 four-Prime list, Stribog and Tiwaz top the per-objective list at 0.63 and leave the
@@ -50,7 +50,7 @@ Three rules the toggle has to keep, all of them `STYLE.md §5`. The number it ra
 on becomes the **big** one and the other drops to the faint line beneath — a sort
 that changed the order without moving the numbers would leave every row claiming an
 order it is not in. The **heading follows**, which also fixed a older lapse: it read
-*ranked on relics per objective* even after minutes were given and the rows had
+*ranked on relics per reward* even after minutes were given and the rows had
 switched to per minute. And the `+N more` tooltip follows too — it had been
 rendering the ranked count through the percentage formatter since the split, so the
 hidden rows showed `38%` where the visible ones showed `0.38`.
@@ -60,7 +60,7 @@ where it started. Everything in that sidebar is something the model needs to be
 told — how far you run, whether you have a squad, what an objective costs you —
 while this one only reorders the list in front of you, and a control belongs within
 sight of what it changes. Its options carry the unit rather than a label of their
-own (*per objective* becomes *per minute* with the heading), because on that line
+own (*per reward* becomes *per minute* with the heading), because on that line
 there is no room for a label and no need for one.
 
 **What is deliberately not offered is a sort on value.** `score` is on the row and
@@ -260,7 +260,7 @@ So the planner asks, under *Effort — optional* in the sidebar, and needs no an
 That default changed on 2026-08-14. It used to be per *run*, which is not a unit at
 all — a run is whatever you decide to make it, and the option directly above lets you
 decide differently. Against one player's own timings, costing per run is out by up to
-**9.6×** across mission types; costing per objective is out by **2.4×**, because a
+**9.6×** across mission types; costing per reward is out by **2.4×**, because a
 round, a vault and a bounty stage all take somewhere around 2.5 to 6 minutes. Four
 times closer to the truth, for free, and nobody has to agree with a number we shipped
 — an objective count is a fact about the mission, not an estimate of anybody's play.
@@ -326,7 +326,7 @@ Three decisions inside it are worth keeping:
   which would sort it straight to the top of a list it was never measured against.
   The borrowed number is drawn in `--odd` amber on the row so it is a guess you can
   see rather than one you cannot.
-- **The big number follows the ranking.** The headline reads *per objective* by
+- **The big number follows the ranking.** The headline reads *per reward* by
   default and *per minute* the moment any minutes are given, because the largest
   number in a row must always be the one the list is sorted by (`STYLE.md §5`).
   The faint line beneath keeps the per-run figure and what it was divided by, so

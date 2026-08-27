@@ -77,7 +77,7 @@ What is left of the entry is two fields and a warning about one of them.
 
 | Entry | Size |
 |---|---|
-| Nine rotation-bearing mission types are still unverified | **session, and start here** — the wiki half is done; what is left is one decision that re-costs 75+ live nodes |
+| Seven rotation-bearing mission types are still unverified | small each, tedious — the unit question that gated this was settled 2026-08-27 |
 | A run's fixed cost is not priced, so Capture wins everything | session — measured, and the largest distortion with an agreed unit |
 | `RUN_OVERHEAD` is two *rewards* on a node where a reward is two zones | small — no effect today, left open on purpose |
 | Our four invented "mission types" leak into the ranking | session |
@@ -95,6 +95,7 @@ ranking divides by means the same thing on every row.
 | Entry | Size |
 |---|---|
 | *How to crack them* is one long list, and wants tier tabs past about fifteen rows | session — the owner's, 2026-08-27; a filter, not a re-rank |
+| The shell-write guard lets `python - <<'EOF'` straight through | small — a one-line regex, on a hook rule 1 depends on |
 | One Cambion Drift tier labels a different letter from the rest of its family | small to check, unknown to fix — 16 against 1, so margin rather than a wrong answer |
 | The page tests flake in a full run and pass on their own | watching — two causes removed and the runner now names the failing assertion; six clean runs since |
 | A backend refresh finds new fissures and the ranking does not move | session — the deliberate half of this is the hard half |
@@ -120,7 +121,7 @@ of a worklist, not of the click, and worth deciding on its own merits.
 | The Ghoul and Plague Star detection has never seen a live event | either event to run — the `tag` half can be done now |
 | Expected openings for everything, not for the worst one — measured, and it costs traces | nothing — *are you trace-limited?* was answered at 500 on 2026-08-25; this is now ordinary work |
 
-*Nine rotation-bearing mission types* used to sit in this table waiting on "wiki
+*Seven rotation-bearing mission types* used to sit in this table waiting on "wiki
 checking; tedious, not blocked". **The wiki checking was done on 2026-08-26** and
 the entry moved up to *Model and ranking*, because what it is waiting on now is the
 owner, not the wiki. Seven mission types that carry no rotation confirmation at all
