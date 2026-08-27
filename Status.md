@@ -82,6 +82,7 @@ What is left of the entry is two fields and a warning about one of them.
 | `RUN_OVERHEAD` is two *rewards* on a node where a reward is two zones | small — no effect today, left open on purpose |
 | Our four invented "mission types" leak into the ranking | session |
 | What the misses are worth, in Ducats | session |
+| What the misses are worth in Platinum, from warframe.market | session — the owner's, 2026-08-27; a new source tier, and the percentile needs settling |
 | A concentrated farm finishes a relic sooner than a diluted one | session — needs a size chosen by hand |
 
 **The first row is the one to take next**, and it is a decision rather than a
@@ -95,9 +96,7 @@ ranking divides by means the same thing on every row.
 |---|---|
 | *How to crack them* is one long list, and wants tier tabs past about fifteen rows | session — the owner's, 2026-08-27; a filter, not a re-rank |
 | One Cambion Drift tier labels a different letter from the rest of its family | small to check, unknown to fix — 16 against 1, so margin rather than a wrong answer |
-| Parts, quantities and Ducats are all published first party | session — the largest remaining WFCD dependency in the data; do it after the worldstate |
-| The page tests flake in a full run and pass on their own | session — cause not established; the gate before every push should not do this |
-| Running the tests rebuilds `data/` underneath you | small — but mind the test ordering that depends on it |
+| The page tests flake in a full run and pass on their own | watching — two causes removed and the runner now names the failing assertion; six clean runs since |
 | A backend refresh finds new fissures and the ranking does not move | session — the deliberate half of this is the hard half |
 | A vaulted relic on a Prime you *can* farm another way is still hidden | small — the narrow half of the owned-relics question, left open on purpose |
 | The rest of the player facts the header could hold | session — the rank itself shipped 2026-08-26 |
