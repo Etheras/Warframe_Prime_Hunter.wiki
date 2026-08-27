@@ -85,6 +85,17 @@ cases.** See [Downloading the artwork](https://github.com/Etheras/Warframe_Prime
 
 ---
 
-## The dataset
+## The dataset, as last built
 
-No dataset was present when this page was built, so there are no figures to show.
+| | |
+|---|---|
+| Primes catalogued | 167 (51 Warframes) |
+| Farmable right now | 35 |
+| In Prime Resurgence | 5 |
+| Relics known | 763 (34 currently dropping) |
+| Drop data from | official |
+
+Read from Digital Extremes' published drop tables, and rewritten here
+whenever they move. Live Void Fissures are deliberately not among these
+figures: they turn over every hour or two, so a number on a wiki page
+would be wrong before it was read. The site shows them live.
