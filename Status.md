@@ -93,6 +93,7 @@ ranking divides by means the same thing on every row.
 
 | Entry | Size |
 |---|---|
+| Varzia's relic shelf is a curated handful and we list every relic that could be on it | session — DE publish her packs and not her relics, so this needs a new source |
 | One Cambion Drift tier labels a different letter from the rest of its family | small to check, unknown to fix — 16 against 1, so margin rather than a wrong answer |
 | Parts, quantities and Ducats are all published first party | session — the largest remaining WFCD dependency in the data; do it after the worldstate |
 | The page tests flake in a full run and pass on their own | session — cause not established; the gate before every push should not do this |
