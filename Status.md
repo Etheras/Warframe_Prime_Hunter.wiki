@@ -90,6 +90,7 @@ ranking divides by means the same thing on every row.
 | Entry | Size |
 |---|---|
 | The live worldstate has a first-party route after all | session — four adapters, and it retires the only third-party dependency |
+| A failed fissure fetch looks exactly like a quiet hour | small once the mechanism is confirmed — it hid a three-day outage |
 | A backend refresh finds new fissures and the ranking does not move | session — the deliberate half of this is the hard half |
 | The planner ignores Prime Resurgence items on the farm list | session |
 | No feature-usability audit has ever been done | session — the first one, and it sets the shape for the rest |
