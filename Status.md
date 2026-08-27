@@ -12,6 +12,17 @@ true; the cadence row changed shape and the Mastery Rank row shipped.
 Titles are given verbatim so they can be grepped — each one is a `###` heading
 further down, where the reasoning lives.
 
+**A row was added on 2026-08-26 and deleted on 2026-08-27**, in the same two days
+that produced it: *The standalone runs both pages' wiring twice, and it shows*
+came from the first session that ever drove the built single file in a browser
+rather than reading it as text, and it named seven defects confined to `dist/`.
+All seven shipped, the reasoning is in `PROJECT.md §7`, and the page tests now
+open `dist/warframe-prime-hunter.html` and press its buttons — which is the part
+worth keeping, because the gap was never any one of the seven.
+
+**One row was added in its place**, found while proving that fix: the two pages
+still restore a self-contradictory backup differently from each other.
+
 *Size* is honest rather than optimistic: **small** is a few lines and one file,
 **session** is an afternoon including the test, **large** touches the pipeline, the
 payload and both pages.
@@ -72,6 +83,7 @@ ranking divides by means the same thing on every row.
 
 | Entry | Size |
 |---|---|
+| The two pages disagree about a backup whose ticks and parts contradict each other | small — one line each way, but which page is right is a decision |
 | The rest of the player facts the header could hold | session — the rank itself shipped 2026-08-26 |
 | The Void Trace cap past rank 30 is our extrapolation, not the wiki's | small — an unchecked number already on screen |
 | A priority flag on the farm list | session |
