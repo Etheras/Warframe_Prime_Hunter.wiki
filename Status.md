@@ -26,8 +26,12 @@ fix. It is settled and gone too — neither page corrects such a file now, both
 report it in the same words, and `PROJECT.md §7` has why the reasoning behind the
 old behaviour was wrong about its own cause.
 
-**What is left of those two days is one row**, and it is process rather than code:
-no feature-usability audit has ever been done, and one is now due monthly.
+**Neither is what those two days left behind.** That is a cadence rather than a
+backlog row: a security audit and a feature-usability audit, monthly, both
+baselined 2026-08-27 and both next due 2026-09-27, postponed a month whenever no
+commits have landed. It lives in `PROJECT.md §2` and has no entry here, because a
+recurring obligation is not outstanding work — it is due on a date, and that date
+is written where the rule is.
 
 *Size* is honest rather than optimistic: **small** is a few lines and one file,
 **session** is an afternoon including the test, **large** touches the pipeline, the
@@ -67,7 +71,7 @@ What is left of the entry is two fields and a warning about one of them.
 | Entry | What is left | Size |
 |---|---|---|
 | The worldstate publishes far more than the two fields we read | `type` (with a trap in it) and `rewardPoolDrops` as a cross-check | session |
-| Baro's actual stock is published, and never read | *back in 6 days* on the label; what he is really selling | session |
+| Baro's actual stock is published, and never read | what he is really selling — **his `Manifest` is empty between visits, so check it 2026-09-04 to 09-06** | session |
 
 ### Model and ranking
 
@@ -89,11 +93,12 @@ ranking divides by means the same thing on every row.
 
 | Entry | Size |
 |---|---|
-| The live worldstate has a first-party route after all | session — four adapters, and it retires the only third-party dependency |
+| One Cambion Drift tier labels a different letter from the rest of its family | small to check, unknown to fix — 16 against 1, so margin rather than a wrong answer |
+| Parts, quantities and Ducats are all published first party | session — the largest remaining WFCD dependency in the data; do it after the worldstate |
+| The page tests flake in a full run and pass on their own | session — cause not established; the gate before every push should not do this |
 | Running the tests rebuilds `data/` underneath you | small — but mind the test ordering that depends on it |
 | A backend refresh finds new fissures and the ranking does not move | session — the deliberate half of this is the hard half |
-| The planner ignores Prime Resurgence items on the farm list | session |
-| No feature-usability audit has ever been done | session — the first one, and it sets the shape for the rest |
+| A vaulted relic on a Prime you *can* farm another way is still hidden | small — the narrow half of the owned-relics question, left open on purpose |
 | The rest of the player facts the header could hold | session — the rank itself shipped 2026-08-26 |
 | The Void Trace cap past rank 30 is our extrapolation, not the wiki's | small — an unchecked number already on screen |
 | A priority flag on the farm list | session |
