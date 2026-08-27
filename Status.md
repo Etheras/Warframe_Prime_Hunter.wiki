@@ -89,7 +89,12 @@ ranking divides by means the same thing on every row.
 
 | Entry | Size |
 |---|---|
+| The live worldstate has a first-party route after all | session — four adapters, and it retires the only third-party dependency |
+| A backend refresh finds new fissures and the ranking does not move | session — the deliberate half of this is the hard half |
+| The planner ignores Prime Resurgence items on the farm list | session |
 | No feature-usability audit has ever been done | session — the first one, and it sets the shape for the rest |
+| Vaulted belongs directly below Prime Resurgence | small |
+| The single-letter shorthands say nothing the word beside them does not | small |
 | The rest of the player facts the header could hold | session — the rank itself shipped 2026-08-26 |
 | The Void Trace cap past rank 30 is our extrapolation, not the wiki's | small — an unchecked number already on screen |
 | A priority flag on the farm list | session |
