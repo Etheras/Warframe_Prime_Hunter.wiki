@@ -20,8 +20,14 @@ All seven shipped, the reasoning is in `PROJECT.md §7`, and the page tests now
 open `dist/warframe-prime-hunter.html` and press its buttons — which is the part
 worth keeping, because the gap was never any one of the seven.
 
-**One row was added in its place**, found while proving that fix: the two pages
-still restore a self-contradictory backup differently from each other.
+**A row added in its place lasted a few hours**: the two pages restored a
+self-contradictory backup differently from each other, found while proving that
+fix. It is settled and gone too — neither page corrects such a file now, both
+report it in the same words, and `PROJECT.md §7` has why the reasoning behind the
+old behaviour was wrong about its own cause.
+
+**What is left of those two days is one row**, and it is process rather than code:
+no feature-usability audit has ever been done, and one is now due monthly.
 
 *Size* is honest rather than optimistic: **small** is a few lines and one file,
 **session** is an afternoon including the test, **large** touches the pipeline, the
@@ -83,7 +89,7 @@ ranking divides by means the same thing on every row.
 
 | Entry | Size |
 |---|---|
-| The two pages disagree about a backup whose ticks and parts contradict each other | small — one line each way, but which page is right is a decision |
+| No feature-usability audit has ever been done | session — the first one, and it sets the shape for the rest |
 | The rest of the player facts the header could hold | session — the rank itself shipped 2026-08-26 |
 | The Void Trace cap past rank 30 is our extrapolation, not the wiki's | small — an unchecked number already on screen |
 | A priority flag on the farm list | session |
