@@ -78,19 +78,27 @@ What is left of the entry is two fields and a warning about one of them.
 | Entry | Size |
 |---|---|
 | Seven rotation-bearing mission types are still unverified | small each, tedious — the unit question that gated this was settled 2026-08-27 |
-| A run's fixed cost is not priced, so Capture wins everything | session — measured, and the largest distortion with an agreed unit |
 | `RUN_OVERHEAD` is two *rewards* on a node where a reward is two zones | small — no effect today, left open on purpose |
 | Our four invented "mission types" leak into the ranking | session |
+| Two relics that pay the same part are counted as two | session — the owner's, 2026-08-27; reproduced, and it inflates the top of the ranking |
+| Six rounds is not a plan a random squad can run | small — the owner's, 2026-08-27; an availability rule, not a thumb; it moves 45 of 66 endless rows |
 | What the misses are worth, in Ducats | session |
 | What the misses are worth in Platinum, from warframe.market | session — the owner's, 2026-08-27; a new source tier, and the percentile needs settling |
 | A concentrated farm finishes a relic sooner than a diluted one | session — needs a size chosen by hand |
 
-**The second row is the one to take next.** It was gated by the unit question —
-*"the largest distortion"* is only meaningful once the unit the ranking divides by
-means the same thing on every row — and that was settled on 2026-08-27, so the
-gate is gone. The first row is what is left of the entry that gated it: seven
-mission types with no rotation confirmation, tedious rather than hard, and
-blocking nothing.
+**Two of this table's rows shipped on 2026-08-27** and their reasoning is in
+`PROJECT.md §7`: the unit question — *an objective is one reward draw* — and the
+fixed cost of a run, which was gated by it. What is left is no longer gated by
+anything.
+
+**The row to take next is *Two relics that pay the same part are counted as two*.**
+It is the only one here that is a live defect rather than an improvement: it is
+reproduced, it inflates the top of the ranking, and it was found by reading the
+app rather than the code. Everything else in this table adds something; that one
+corrects something.
+
+*Seven rotation-bearing mission types* is what remains of the entry that gated the
+unit question — tedious rather than hard, and blocking nothing.
 
 ### Interface
 
