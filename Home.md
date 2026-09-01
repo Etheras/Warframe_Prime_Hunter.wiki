@@ -3,7 +3,8 @@
 > **Edits made here are overwritten.** Change the source file and open a
 > pull request instead — that way one fact has one home.
 
-https://etheras.github.io/Warframe_Prime_Hunter/
+**[Open the live site →](https://etheras.github.io/Warframe_Prime_Hunter/)**
+· [Source](https://github.com/Etheras/Warframe_Prime_Hunter)
 
 Two local tools over one dataset:
 
@@ -27,6 +28,34 @@ no account.
 - **[Where the data comes from](Where-the-data-comes-from)**
 - **[How the ranking works](How-the-ranking-works)**
 - **[Status](Status)**
+
+---
+
+## Your collection stays on your machine
+
+**One thing can reach the internet: the item artwork.** Whether it does depends
+on how you built the data, and the setup step below gets this right on its own —
+`refresh-data.cmd` / `.sh` pass `--with-images`, which pulls the pictures down
+once, so the app then fetches nothing from anywhere.
+
+Artwork loads from `cdn.warframestat.us` instead when you have no local copy: if
+you ran `python tools/build_data.py` yourself without the flag, if you deleted
+`assets/img/`, or if you are reading the published GitHub Pages copy or the
+single-file build, neither of which can carry local image files. That CDN then
+sees your IP address and which item images your browser asked for. If your
+browser reports *"Cookie has been rejected as third-party"* against files like
+`LavosPrime.png`, that is this — your browser refusing the CDN a cookie, which is
+the outcome you want.
+
+**No collection data, ticks or farm list is ever sent anywhere, in any of those
+cases.** See [Downloading the artwork](https://github.com/Etheras/Warframe_Prime_Hunter/blob/main/README.md#downloading-the-artwork) below.
+
+---
+
+## Not affiliated with Digital Extremes
+
+Warframe Prime Hunter is an unofficial fan project. It is not affiliated with, endorsed,
+sponsored, or approved by Digital Extremes Ltd.
 
 ---
 
@@ -63,27 +92,6 @@ Licensing is unaffected: the code is MIT (see [LICENSE](https://github.com/Ether
 game data belongs to Digital Extremes under the terms in
 [`NOTICE.md`](https://github.com/Etheras/Warframe_Prime_Hunter/blob/main/NOTICE.md). **This is an unofficial fan project**, not affiliated
 with or endorsed by Digital Extremes.
-
----
-
-## Your collection stays on your machine
-
-**One thing can reach the internet: the item artwork.** Whether it does depends
-on how you built the data, and the setup step below gets this right on its own —
-`refresh-data.cmd` / `.sh` pass `--with-images`, which pulls the pictures down
-once, so the app then fetches nothing from anywhere.
-
-Artwork loads from `cdn.warframestat.us` instead when you have no local copy: if
-you ran `python tools/build_data.py` yourself without the flag, if you deleted
-`assets/img/`, or if you are reading the published GitHub Pages copy or the
-single-file build, neither of which can carry local image files. That CDN then
-sees your IP address and which item images your browser asked for. If your
-browser reports *"Cookie has been rejected as third-party"* against files like
-`LavosPrime.png`, that is this — your browser refusing the CDN a cookie, which is
-the outcome you want.
-
-**No collection data, ticks or farm list is ever sent anywhere, in any of those
-cases.** See [Downloading the artwork](https://github.com/Etheras/Warframe_Prime_Hunter/blob/main/README.md#downloading-the-artwork) below.
 
 ---
 
