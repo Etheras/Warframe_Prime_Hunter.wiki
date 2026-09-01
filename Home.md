@@ -3,6 +3,8 @@
 > **Edits made here are overwritten.** Change the source file and open a
 > pull request instead — that way one fact has one home.
 
+https://etheras.github.io/Warframe_Prime_Hunter/
+
 Two local tools over one dataset:
 
 - a **collection tracker** for the WARFRAME Primes you own, down to individual parts, and
