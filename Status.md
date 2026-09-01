@@ -81,7 +81,6 @@ What is left of the entry is two fields and a warning about one of them.
 | `RUN_OVERHEAD` is two *rewards* on a node where a reward is two zones | small — no effect today, left open on purpose |
 | Our four invented "mission types" leak into the ranking | session |
 | Baro's relics should be crackable, the way Varzia's are | session — the owner's, 2026-09-01; the pattern already exists, this is applying it |
-| Two relics that pay the same part are counted as two | session — the owner's, 2026-08-27; reproduced, and it inflates the top of the ranking |
 | Six rounds is not a plan a random squad can run | small — the owner's, 2026-08-27; an availability rule, not a thumb; it moves 45 of 66 endless rows |
 | What the misses are worth, in Ducats | session |
 | What the misses are worth in Platinum, from warframe.market | session — the owner's, 2026-08-27; a new source tier, and the percentile needs settling |
@@ -92,11 +91,16 @@ What is left of the entry is two fields and a warning about one of them.
 fixed cost of a run, which was gated by it. What is left is no longer gated by
 anything.
 
-**The row to take next is *Two relics that pay the same part are counted as two*.**
-It is the only one here that is a live defect rather than an improvement: it is
-reproduced, it inflates the top of the ranking, and it was found by reading the
-app rather than the code. Everything else in this table adds something; that one
-corrects something.
+**The one live defect in this table shipped on 2026-09-01** — *Two relics that pay
+the same part are counted as two*, the double-count that put Apollo (Lua) at the
+top of a farm list where one of its two relics paid nothing the other did not.
+`PROJECT.md §7` has the reasoning, the two claims that entry had wrong, and why
+the union fix it named first would have made the ranking worse rather than
+better. **Everything left in this table adds something rather than correcting
+something**, which is a different kind of choice. That is not the reassuring
+sentence: this file has twice claimed nothing was wrong on screen and been wrong
+both times, and the entry that just shipped was found by the owner reading the
+app rather than by anything written here.
 
 *Seven rotation-bearing mission types* is what remains of the entry that gated the
 unit question — tedious rather than hard, and blocking nothing.
