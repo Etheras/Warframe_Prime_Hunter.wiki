@@ -123,11 +123,7 @@ Five things worth carrying forward, because none was in the findings:
 
 | Entry | Size |
 |---|---|
-| Serving a page still writes the builder's cache | small — a read-only mode on `fetch`; the stampede half of this shipped |
-| The server caps requests, but not connections | small — **largely moot** since the server went loopback-only; kept for whoever hosts it elsewhere |
-| The published site can be framed, and only the host can stop it | **blocked on GitHub Pages** — a meta CSP cannot carry `frame-ancestors` |
 | A backup import will read a file of any size **[settled — declined 2026-08-26]** | not open — re-filed unchanged by the second review; the answer is in `PROJECT.md §7` |
-| `data/feed-log.json` is tracked on purpose, and only for now | **not a defect** — a temporary testing file; the entry is the cleanup reminder |
 
 ### The worldstate is already cached, and barely read
 
@@ -178,12 +174,10 @@ unit question — tedious rather than hard, and blocking nothing.
 | The planner's search finds Primes, never parts | session — the owner's, 2026-09-01 |
 | Digital Extremes 403 the GitHub runner | **watching** — the defect is fixed and verified on CI; the 403 is frequent, so the deployed site's live feeds now lean on WFCD |
 | One Cambion Drift tier labels a different letter from the rest of its family | small to check, unknown to fix — 16 against 1, so margin rather than a wrong answer |
-| The schedule tests assert equality where they should assert a ceiling | small — the owner's, 2026-09-01; they blocked a temporary cadence change |
 | The page tests flake in a full run and pass on their own | watching — two causes removed and the runner now names the failing assertion; six clean runs since |
 | A backend refresh finds new fissures and the ranking does not move | session — the deliberate half of this is the hard half |
 | A vaulted relic on a Prime you *can* farm another way is still hidden | small — the narrow half of the owned-relics question, left open on purpose |
 | The rest of the player facts the header could hold | session — the rank itself shipped 2026-08-26 |
-| The Void Trace cap past rank 30 is our extrapolation, not the wiki's | small — an unchecked number already on screen |
 | A priority flag on the farm list | session |
 
 ### One refactor
