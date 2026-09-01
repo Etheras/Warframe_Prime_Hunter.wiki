@@ -75,13 +75,23 @@ without knowing they had been declined. **A tenth entry was here that neither
 review filed**, found while checking one of those two against the code, which is
 the same way four of the first review's twelve outcomes arrived.
 
-**Five shipped on 2026-09-01** and their entries are gone, with the reasoning in
-`PROJECT.md §7`: the mutable action tags, the non-atomic feed-log write, the
+**Seven shipped on 2026-09-01** and their entries are gone, with the reasoning
+in `PROJECT.md §7`: the mutable action tags, the non-atomic feed-log write, the
 privacy footer naming a host the site never contacts, the unvalidated `filters`
-section of a backup, and **LAN mode, which was removed rather than documented**
-— the review offered "say so" or "add HTTPS" and the owner took neither, so
-`serve.py` is loopback-only and refuses to bind anything else. Three things worth
-carrying forward, because none was in the findings:
+section of a backup, **the wiki job's repo-writing token, now held by a job that
+runs no build**, **the unbounded downloads and decompression, now a ceiling per
+source at twice what it measures**, and **LAN mode, which was removed rather
+than documented** — the review offered "say so" or "add HTTPS" and the owner
+took neither, so `serve.py` is loopback-only and refuses to bind anything else.
+
+**An eighth shipped in half.** The freshness stampede is gone —
+serve-then-refresh, one background check, the page polling until it settles —
+and what the fix *guards rather than removes* keeps the entry: page serving
+still writes the builder's cache. The entry was renarrowed rather than deleted,
+which is the honest shape when a finding had two bullets and one of them
+shipped.
+
+Five things worth carrying forward, because none was in the findings:
 
 - **The footer could not have been fixed by correcting the footer.** The payload
   field it read was a single string chosen by whether artwork is local, and a
@@ -96,12 +106,24 @@ carrying forward, because none was in the findings:
   It was neither: the mode bought a convenience and cost a paragraph the reader
   had to weigh correctly at the wrong moment, so it went. Worth remembering the
   next time a finding arrives with two options in it.
+- **The wiki fix was not the fix that was asked for.** Both the review and this
+  file said "confine `contents: write` to the step that pushes", and GitHub has
+  no per-step permissions — the scope is per job and per workflow, nothing
+  finer. The available fix was a second job, which is a bigger edit than the
+  wording implied and buys the same thing. A finding phrased as a small change
+  is not evidence that a small change exists.
+- **The ceilings are tight because refusing is cheap, not because the numbers
+  are confident.** The owner chose twice each measured figure where this file
+  had proposed three times. That is only safe because an oversized response
+  takes the path a failed fetch already takes — next host, then the cached copy,
+  then `meta.stale` — so a ceiling set too low costs a stale build and a named
+  log line rather than a broken one. **Read a "source over its ceiling" line as
+  "raise the number", not as an attack.** `de_worldstate` is the one most likely
+  to say it, because it carries whatever events are running.
 
 | Entry | Size |
 |---|---|
-| The wiki job holds `contents: write` for its whole run | small — the pattern is already next door in `publish.yml` |
-| Downloads and decompression have no ceiling | session — a limit per source, and streaming rather than `read()` |
-| Serving a page can start the same upstream check several times over | small — one lock held across the check, or serve first and refresh behind |
+| Serving a page still writes the builder's cache | small — a read-only mode on `fetch`; the stampede half of this shipped |
 | The server caps requests, but not connections | small — **largely moot** since the server went loopback-only; kept for whoever hosts it elsewhere |
 | The published site can be framed, and only the host can stop it | **blocked on GitHub Pages** — a meta CSP cannot carry `frame-ancestors` |
 | A backup import will read a file of any size **[settled — declined 2026-08-26]** | not open — re-filed unchanged by the second review; the answer is in `PROJECT.md §7` |
