@@ -92,7 +92,7 @@ because neither was in the finding:
 
 | Entry | Size |
 |---|---|
-| Nothing stops the next workflow re-introducing a mutable tag | small — but **not doable from here**: a repository setting, so it needs the owner in GitHub |
+| The wiki job holds `contents: write` for its whole run | small — the pattern is already next door in `publish.yml` |
 | Downloads and decompression have no ceiling | session — a limit per source, and streaming rather than `read()` |
 | Serving a page can start the same upstream check several times over | small — one lock held across the check, or serve first and refresh behind |
 | The server caps requests, but not connections | small — a semaphore at accept; the rate limit runs too late to help |
@@ -148,7 +148,6 @@ unit question — tedious rather than hard, and blocking nothing.
 
 | Entry | Size |
 |---|---|
-| *How to crack them* is one long list, and wants tier tabs past about fifteen rows | session — the owner's, 2026-08-27; a filter, not a re-rank |
 | Digital Extremes 403 the GitHub runner | **watching** — the defect is fixed and verified on CI; the 403 is frequent, so the deployed site's live feeds now lean on WFCD |
 | The shell-write guard lets `python - <<'EOF'` straight through | small — a one-line regex, on a hook rule 1 depends on |
 | One Cambion Drift tier labels a different letter from the rest of its family | small to check, unknown to fix — 16 against 1, so margin rather than a wrong answer |
