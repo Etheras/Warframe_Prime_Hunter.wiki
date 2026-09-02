@@ -173,7 +173,6 @@ unit question — tedious rather than hard, and blocking nothing.
 
 | Entry | Size |
 |---|---|
-| The planner's search finds Primes, never parts | session — the owner's, 2026-09-01 |
 | Digital Extremes 403 the GitHub runner | **watching** — the defect is fixed and verified on CI; the 403 is frequent, so the deployed site's live feeds now lean on WFCD |
 | One Cambion Drift tier labels a different letter from the rest of its family | **checked 2026-09-02** — not a misfile; the letter is per tier and the family split is an approximation. Costs nothing today: that tier carries no relic |
 | The page tests flake in a full run and pass on their own | watching — two causes removed and the runner now names the failing assertion; six clean runs since |
