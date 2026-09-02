@@ -125,7 +125,6 @@ Five things worth carrying forward, because none was in the findings:
 |---|---|
 | A backup import will read a file of any size **[settled — declined 2026-08-26]** | not open — re-filed unchanged by the second review; the answer is in `PROJECT.md §7` |
 | `gunzip_capped` turns a refused download into a short one | small — **the one regression of 2026-09-01**; a truncated body now returns partial bytes where the stdlib raised |
-| The shell-write guard has ten ways round it, and two documents say it has none | session — all pre-existing; **the two false sentences should be corrected whatever is decided about the code** |
 | The wiki-permissions test matches spellings, not the property it names | small — the job split is real and verified; the test is not what holds it |
 | The pin count in `dependabot.yml` was stale the day it was written | small — nine claimed, eleven actual, all correctly pinned |
 
