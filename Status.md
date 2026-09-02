@@ -124,6 +124,11 @@ Five things worth carrying forward, because none was in the findings:
 | Entry | Size |
 |---|---|
 | A backup import will read a file of any size **[settled — declined 2026-08-26]** | not open — re-filed unchanged by the second review; the answer is in `PROJECT.md §7` |
+| `gunzip_capped` turns a refused download into a short one | small — **the one regression of 2026-09-01**; a truncated body now returns partial bytes where the stdlib raised |
+| The shell-write guard has ten ways round it, and two documents say it has none | session — all pre-existing; **the two false sentences should be corrected whatever is decided about the code** |
+| Two ceiling assertions cannot fail | small — a naive full expansion takes 0.018s against a 5.0s bound, so it passes the check meant to reject it |
+| The wiki-permissions test matches spellings, not the property it names | small — the job split is real and verified; the test is not what holds it |
+| The pin count in `dependabot.yml` was stale the day it was written | small — nine claimed, eleven actual, all correctly pinned |
 
 ### The worldstate is already cached, and barely read
 
@@ -169,6 +174,14 @@ app rather than by anything written here.
 *Seven rotation-bearing mission types* is what remains of the entry that gated the
 unit question — tedious rather than hard, and blocking nothing.
 
+**One measurement in this family stopped reproducing**, found by the sweep of
+2026-09-02 and filed below as *The six-round table's four-round column no longer
+reproduces*. The decision it supports is untouched — 116 places, zero six-round
+rows for randoms and exactly one for a premade all still measure exactly — but
+one four-round row has gone missing since the table was written, so a re-run no
+longer matches the page. **A measurement nobody can re-run is the thing this file
+keeps asking entries to be**, which is why a one-row drift is worth a line.
+
 ### Interface
 
 | Entry | Size |
@@ -180,6 +193,9 @@ unit question — tedious rather than hard, and blocking nothing.
 | A vaulted relic on a Prime you *can* farm another way is still hidden | **half shipped 2026-09-02** — the list now says how many it is hiding; the *"I have vaulted relics"* switch is still undecided |
 | The rest of the player facts the header could hold | session — the rank itself shipped 2026-08-26 |
 | A priority flag on the farm list | session |
+| The deployed site shows no fissures for hours at a time | session — what is left of the owner's 2026-09-02 report once the Steel Path half shipped (`PROJECT.md §7`); 31 published, all expired, 28 running. Decide *build faster* vs *the page reads a live feed* first |
+| Kavasa Prime Collar's search rows stutter its name | small — the only item of 167 whose part names carry the item name |
+| The server's own 404 page violates the CSP it sends | small — an inline `style` its own `style-src 'self'` blocks |
 
 ### One refactor
 
@@ -194,9 +210,35 @@ of a worklist, not of the click, and worth deciding on its own merits.
 
 | Entry | Waiting on |
 |---|---|
-| Plague Star and Profit-Taker are the same shape, modelled two ways | Plague Star to run |
-| The Ghoul and Plague Star detection has never seen a live event | either event to run — the `tag` half can be done now |
+| Plague Star and Profit-Taker are the same shape, modelled two ways | **Plague Star, and it has a date: 2026-09-09 to 2026-09-23** |
+| The Ghoul and Plague Star detection has never seen a live event | **the same window — 2026-09-09 to 2026-09-23.** The `tag` half can be done before it opens, and should be |
 | Expected openings for everything, not for the worst one — measured, and it costs traces | nothing — *are you trace-limited?* was answered at 500 on 2026-08-25; this is now ordinary work |
+
+**Two of those three now have a date, given by the owner on 2026-09-02 from DE's
+own announcement: Operation Plague Star runs 2026-09-09 to 2026-09-23, all
+platforms.** That is the first time anything in this table has had one.
+
+**What it is worth doing before the 9th, rather than during it.** The window is
+two weeks and the observation itself is a few minutes, but it can only be made
+while the event is live, and the thing being observed is *what the worldstate
+looks like* — which cannot be reconstructed afterwards from a memory of having
+looked. So the preparation is the part with a deadline:
+
+- **Land the `tag` half first.** It needs no event, it is described in its own
+  entry, and matching on `tag` before the keyword scan means the first sighting
+  yields a permanent identifier instead of another guess. Doing it after the event
+  opens wastes the only thing the window supplies.
+- **Capture the whole entry, not the answer.** Save the raw `/pc/events` and
+  `/pc/syndicateMissions` rows for Plague Star verbatim into `PROJECT.md` — `tag`,
+  `node`, `maximumScore`, `interimSteps`, `rewards[]`, `activation`, `expiry`. A
+  future question about the shape is then answerable without waiting for 2027.
+- **Check the detection actually fires**, on the deployed site and locally: does
+  `eventRunning` see it, does the Plague Star bounty leave the *include event
+  nodes* gate, and does the Hemocyte row stop being unreachable.
+
+**And the second date on this page is Baro, 2026-09-04 to 09-06** — his `Manifest`
+is empty between visits, so *Baro's actual stock is published, and never read* has
+a two-day window of its own, five days before Plague Star opens.
 
 *Seven rotation-bearing mission types* used to sit in this table waiting on "wiki
 checking; tedious, not blocked". **The wiki checking was done on 2026-08-26** and
