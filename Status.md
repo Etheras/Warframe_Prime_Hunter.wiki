@@ -18,7 +18,7 @@ was ever going to:
 
 | Entry | What it is | Size |
 |---|---|---|
-| The freshness fingerprint asks DE directly, and DE mostly refuse CI | **defect** — `upstream_signature` skips the `from_chain` fallback, so ~92% of CI builds fingerprint a reused worldstate and skip a rebuild that was due | session |
+| ~~The freshness fingerprint asks DE directly~~ | **fixed 2026-09-04**, same day it was reported; reasoning in `PROJECT.md §7` | done |
 | The scheduled task steals focus every ten minutes | **defect** — no `-Principal` on `Register-ScheduledTask`; the S4U fix may break `gh`'s keyring and that is unmeasured | small, blocked on a decision |
 | An anchor for the ten-minute refresh, from the data rather than a grid | the boundary is published (`18:00 UTC`); the grid ignores it | owner's call |
 | Baro's relic should live only while he is on the relay | **decided and shipped 2026-09-04**; reasoning moved to `PROJECT.md §7` | done |
@@ -198,7 +198,7 @@ keeps asking entries to be**, which is why a one-row drift is worth a line.
 |---|---|
 | Digital Extremes 403 the GitHub runner | **watching** — the defect is fixed and verified on CI; the 403 is frequent, so the deployed site's live feeds now lean on WFCD |
 | One Cambion Drift tier labels a different letter from the rest of its family | **checked 2026-09-02** — not a misfile; the letter is per tier and the family split is an approximation. Costs nothing today: that tier carries no relic |
-| The page tests flake in a full run and pass on their own | watching — two causes removed and the runner now names the failing assertion; six clean runs since |
+| The page tests flake in a full run and pass on their own | watching — a third occurrence 2026-09-04 named `ERR_NO_BUFFER_SPACE`, the first evidence pointing at socket exhaustion rather than timing |
 | A backend refresh finds new fissures and the ranking does not move | session — the deliberate half of this is the hard half |
 | A vaulted relic on a Prime you *can* farm another way is still hidden | **half shipped 2026-09-02** — the list now says how many it is hiding; the *"I have vaulted relics"* switch is still undecided |
 | The rest of the player facts the header could hold | session — the rank itself shipped 2026-08-26 |
