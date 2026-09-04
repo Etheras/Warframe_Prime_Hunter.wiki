@@ -12,6 +12,18 @@ true; the cadence row changed shape and the Mastery Rank row shipped.
 Titles are given verbatim so they can be grepped — each one is a `###` heading
 further down, where the reasoning lives.
 
+**Five rows added 2026-09-04**, under *Findings of 2026-09-04*. Three came from
+the owner watching the thing run for two days, which found what no local suite
+was ever going to:
+
+| Entry | What it is | Size |
+|---|---|---|
+| The freshness fingerprint asks DE directly, and DE mostly refuse CI | **defect** — `upstream_signature` skips the `from_chain` fallback, so ~92% of CI builds fingerprint a reused worldstate and skip a rebuild that was due | session |
+| The scheduled task steals focus every ten minutes | **defect** — no `-Principal` on `Register-ScheduledTask`; the S4U fix may break `gh`'s keyring and that is unmeasured | small, blocked on a decision |
+| An anchor for the ten-minute refresh, from the data rather than a grid | the boundary is published (`18:00 UTC`); the grid ignores it | owner's call |
+| Baro's relic should live only while he is on the relay | **decided and shipped 2026-09-04**; reasoning moved to `PROJECT.md §7` | done |
+| Vendor `ItemType` paths have a general rule, and we found one case of it | reference read from two MIT repos; nothing copied, pending approval | note |
+
 **A row was added on 2026-08-26 and deleted on 2026-08-27**, in the same two days
 that produced it: *The standalone runs both pages' wiring twice, and it shows*
 came from the first session that ever drove the built single file in a browser
@@ -148,7 +160,7 @@ What is left of the entry is two fields and a warning about one of them.
 | `The Perita Rebellion` is a time box, and the model has no clock for it | **tried and reverted** — the obvious fix halves the default case; left as it is on purpose |
 | `RUN_OVERHEAD` is two *rewards* on a node where a reward is two zones | small — no effect today, left open on purpose |
 | Our four invented "mission types" leak into the ranking | **checked 2026-09-02** — every consequence is already handled and now guarded by a test; what is left is the architecture, not a defect |
-| Baro's relics should be crackable, the way Varzia's are | session — the owner's, 2026-09-01; the pattern already exists, this is applying it |
+| Baro is on the crack list, and one thing about it is still unknown | **shipped 2026-09-04** — what is left is whether one relic a visit is his habit, answerable only while he is here (~09-18) |
 | What the misses are worth, in Ducats | session |
 | What the misses are worth in Platinum, from warframe.market | session — the owner's, 2026-08-27; a new source tier, and the percentile needs settling |
 | A concentrated farm finishes a relic sooner than a diluted one | session — needs a size chosen by hand |
