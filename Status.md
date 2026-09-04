@@ -137,7 +137,7 @@ What is left of the entry is two fields and a warning about one of them.
 | Entry | What is left | Size |
 |---|---|---|
 | The worldstate publishes far more than the two fields we read | `type` (with a trap in it) and `rewardPoolDrops` as a cross-check | session |
-| Baro's actual stock is published, and never read | what he is really selling — **his `Manifest` is empty between visits, so check it 2026-09-04 to 09-06.** The *say when* half shipped 2026-08-27 | session |
+| Baro's actual stock is published, and never read | **read 2026-09-04: 41 rows, one relic — `Axi M5`, resolved first-party.** No longer blocked on a window; what is left is whether to build it | session |
 
 ### Model and ranking
 
@@ -234,9 +234,13 @@ looked. So the preparation is the part with a deadline:
   `eventRunning` see it, does the Plague Star bounty leave the *include event
   nodes* gate, and does the Hemocyte row stop being unreachable.
 
-**And the second date on this page is Baro, 2026-09-04 to 09-06** — his `Manifest`
-is empty between visits, so *Baro's actual stock is published, and never read* has
-a two-day window of its own, five days before Plague Star opens.
+**The second date on this page was Baro, 2026-09-04 to 09-06, and it has been
+kept.** His manifest was read at 13:24Z on the 04th, 24 minutes into the window:
+41 rows, one of them a relic, resolved first-party to `Axi M5`. Both Baro entries
+carry the measurement and neither is waiting on a window any more. He empties
+again at 2026-09-06T13:00Z and returns around 09-18, so **anything that wants a
+live manifest as a test fixture has to be committed before the 6th** — the raw
+captures are in a session scratchpad, not the repo.
 
 *Seven rotation-bearing mission types* used to sit in this table waiting on "wiki
 checking; tedious, not blocked". **The wiki checking was done on 2026-08-26** and
