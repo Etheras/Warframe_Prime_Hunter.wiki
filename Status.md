@@ -221,7 +221,7 @@ of a worklist, not of the click, and worth deciding on its own merits.
 | Entry | Waiting on |
 |---|---|
 | Plague Star and Profit-Taker are the same shape, modelled two ways | **Plague Star, and it has a date: 2026-09-09 to 2026-09-23** |
-| The Ghoul and Plague Star detection has never seen a live event | **the same window — 2026-09-09 to 2026-09-23.** The `tag` half can be done before it opens, and should be |
+| The Ghoul and Plague Star detection has never seen a live event | **2026-09-09 to 09-23.** The `tag` half is **done, 2026-09-04** — it was coverage rather than code, and it found that DE's path form was untested and the tag branch untested. What is left needs the event |
 | Expected openings for everything, not for the worst one — measured, and it costs traces | nothing — *are you trace-limited?* was answered at 500 on 2026-08-25; this is now ordinary work |
 
 **Two of those three now have a date, given by the owner on 2026-09-02 from DE's
@@ -234,10 +234,16 @@ while the event is live, and the thing being observed is *what the worldstate
 looks like* — which cannot be reconstructed afterwards from a memory of having
 looked. So the preparation is the part with a deadline:
 
-- **Land the `tag` half first.** It needs no event, it is described in its own
-  entry, and matching on `tag` before the keyword scan means the first sighting
-  yields a permanent identifier instead of another guess. Doing it after the event
-  opens wastes the only thing the window supplies.
+- ~~**Land the `tag` half first.**~~ **Done 2026-09-04, five days early.** The
+  matching it asked for already existed; what was missing was coverage, and
+  writing it found two untested things — DE's `Desc` is an internal path where
+  every test fed prose, and the tag branch had never been exercised at all
+  because `EVENT_TAGS` is empty until something is seen. Both are tested now,
+  and the entry below records a third finding that is **not** fixed: the
+  syndicate half of the detector cannot fire when DE answer.
+- **Capture the tag itself when it appears.** The build already logs
+  `bounties: ! <event> is running and DE tag it '<tag>'`; put that tag into
+  `EVENT_TAGS` as a fact. Nothing else in the window is cheaper or more durable.
 - **Capture the whole entry, not the answer.** Save the raw `/pc/events` and
   `/pc/syndicateMissions` rows for Plague Star verbatim into `PROJECT.md` — `tag`,
   `node`, `maximumScore`, `interimSteps`, `rewards[]`, `activation`, `expiry`. A
