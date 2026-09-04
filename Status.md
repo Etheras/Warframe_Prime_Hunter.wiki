@@ -160,7 +160,7 @@ What is left of the entry is two fields and a warning about one of them.
 | `The Perita Rebellion` is a time box, and the model has no clock for it | **tried and reverted** — the obvious fix halves the default case; left as it is on purpose |
 | `RUN_OVERHEAD` is two *rewards* on a node where a reward is two zones | small — no effect today, left open on purpose |
 | Our four invented "mission types" leak into the ranking | **checked 2026-09-02** — every consequence is already handled and now guarded by a test; what is left is the architecture, not a defect |
-| Baro is on the crack list, and one thing about it is still unknown | **shipped 2026-09-04** — what is left is whether one relic a visit is his habit, answerable only while he is here (~09-18) |
+| Baro's item-level marker still over-claims, and now there is a number for it | the relic half shipped 2026-09-04 and the "how often" question is settled from the wiki's own per-visit history — 271 of 313 visits carry no relic at all |
 | What the misses are worth, in Ducats | session |
 | What the misses are worth in Platinum, from warframe.market | session — the owner's, 2026-08-27; a new source tier, and the percentile needs settling |
 | A concentrated farm finishes a relic sooner than a diluted one | session — needs a size chosen by hand |
