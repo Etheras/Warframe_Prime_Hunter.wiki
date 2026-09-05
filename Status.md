@@ -20,7 +20,8 @@ was ever going to:
 |---|---|---|
 | ~~The freshness fingerprint asks DE directly~~ | **fixed 2026-09-04**, same day it was reported; reasoning in `PROJECT.md §7` | done |
 | ~~The scheduled task steals focus every ten minutes~~ | **fixed 2026-09-04** with `conhost --headless`; reasoning in `PROJECT.md §6` | done |
-| An anchor for the ten-minute refresh, from the data rather than a grid | the boundary is published (`18:00 UTC`); the grid ignores it | owner's call |
+| ~~An anchor for the ten-minute refresh, from the data rather than a grid~~ | **decided and shipped 2026-09-05**: no derived schedule, but the grid moved two minutes off the hour; reasoning in `PROJECT.md §7` | done |
+| The daily FULL build's anchor is not being delivered | found while answering the above — GitHub ran that cron on none of the six days visible; the remedy spends build minutes | owner's call |
 | Baro's relic should live only while he is on the relay | **decided and shipped 2026-09-04**; reasoning moved to `PROJECT.md §7` | done |
 | Vendor `ItemType` paths have a general rule, and we found one case of it | reference read from two MIT repos; nothing copied, pending approval | note |
 
@@ -184,13 +185,13 @@ app rather than by anything written here.
 *Seven rotation-bearing mission types* is what remains of the entry that gated the
 unit question — tedious rather than hard, and blocking nothing.
 
-**One measurement in this family stopped reproducing**, found by the sweep of
-2026-09-02 and filed below as *The six-round table's four-round column no longer
-reproduces*. The decision it supports is untouched — 116 places, zero six-round
-rows for randoms and exactly one for a premade all still measure exactly — but
-one four-round row has gone missing since the table was written, so a re-run no
-longer matches the page. **A measurement nobody can re-run is the thing this file
-keeps asking entries to be**, which is why a one-row drift is worth a line.
+**One measurement in this family stopped reproducing** and was **settled
+2026-09-05** — reasoning in `PROJECT.md §7`. Short version: the four-round column
+has read 43/49 on every re-run since 2026-09-02, across a Resurgence rotation
+flip, so the missing row was one event rather than drift. The useful finding was
+elsewhere — the table's real omission was not the build stamp but the **state of
+the fissure feed**, which changes every figure in it and was recorded as an
+observation rather than a precondition.
 
 ### Interface
 

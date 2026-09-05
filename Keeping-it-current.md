@@ -48,6 +48,14 @@ That is well inside what the source asks for. The fissure list is served with a
 two-minute cache lifetime of its own, so this asks five times *less* often than the
 API is happy to answer, and asks conditionally on top of that.
 
+The task runs at **two minutes past** each ten-minute mark rather than on it, and
+that is on purpose. The things that change on a schedule in this game change on
+the hour — Prime Resurgence rotations turn over at 18:00 UTC, Baro arrives and
+leaves at 13:00 UTC — while Digital Extremes rebuild the live world state once a
+minute. A check that ran exactly on the hour would usually be reading the state
+from *just before* the turnover, and would then show the old one for another ten
+minutes. Two minutes past clears that with room to spare, and costs nothing.
+
 While the page is open it re-reads the fissure list on the same ten minutes, from
 this site and nowhere else, so a tab you left open in the morning is still right
 after lunch without a reload.
@@ -57,8 +65,13 @@ Only the scheduling is Windows-specific — the build itself runs anywhere.
 Useful variations:
 
 ```bash
-powershell -ExecutionPolicy Bypass -File tools\schedule.ps1 -Time 08:00
+powershell -ExecutionPolicy Bypass -File tools\schedule.ps1 -Time 08:02
 ```
+
+`-Time` sets the phase the repeating checks land on, not a one-off start time —
+so pick a minute that is **not** a multiple of your interval, for the reason
+above. `08:00` with the default ten-minute cadence would put every check exactly
+on the hour, which is the one phase worth avoiding.
 
 ```bash
 powershell -ExecutionPolicy Bypass -File tools\schedule.ps1 -EveryMinutes 30
