@@ -152,6 +152,8 @@ What is left of the entry is two fields and a warning about one of them.
 | Entry | What is left | Size |
 |---|---|---|
 | The worldstate publishes far more than the two fields we read | `type` (with a trap in it) and `rewardPoolDrops` as a cross-check | session |
+| ~~Varzia's shelf is published outright, and we infer it instead~~ | **found and shipped 2026-09-05** — the rows are read first, the convention is the fallback; `PROJECT.md §7` | done |
+| ~~`flags.resurgence` misses a Prime whose path is a codename~~ | **found and shipped 2026-09-05** — resolving the manifest recovers Euphona Prime, live now, and Cobra & Crane on the previous rotation | done |
 | Baro's actual stock is published, and never read | **read 2026-09-04: 41 rows, one relic — `Axi M5`, resolved first-party.** No longer blocked on a window; what is left is whether to build it | session |
 
 ### Model and ranking
