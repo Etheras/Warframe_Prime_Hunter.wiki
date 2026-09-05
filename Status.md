@@ -139,9 +139,9 @@ Five things worth carrying forward, because none was in the findings:
 | Entry | Size |
 |---|---|
 | A backup import will read a file of any size **[settled — declined 2026-08-26]** | not open — re-filed unchanged by the second review; the answer is in `PROJECT.md §7` |
-| `gunzip_capped` turns a refused download into a short one | small — **the one regression of 2026-09-01**; a truncated body now returns partial bytes where the stdlib raised |
-| The wiki-permissions test matches spellings, not the property it names | small — the job split is real and verified; the test is not what holds it |
-| The pin count in `dependabot.yml` was stale the day it was written | small — nine claimed, eleven actual, all correctly pinned |
+| ~~`gunzip_capped` turns a refused download into a short one~~ | **code fixed 2026-09-02, pinned 2026-09-05** — it was repaired the day it was found and nothing asserted it; four cases now do |
+| ~~The wiki-permissions test matches spellings, not the property it names~~ | **fixed 2026-09-04**, recorded below the same day; this row outlived it |
+| ~~The pin count in `dependabot.yml` was stale the day it was written~~ | **fixed 2026-09-05** — eleven lines, all pinned, seven distinct actions |
 
 ### The worldstate is already cached, and barely read
 
@@ -163,7 +163,7 @@ What is left of the entry is two fields and a warning about one of them.
 | `The Perita Rebellion` is a time box, and the model has no clock for it | **tried and reverted** — the obvious fix halves the default case; left as it is on purpose |
 | `RUN_OVERHEAD` is two *rewards* on a node where a reward is two zones | small — no effect today, left open on purpose |
 | Our four invented "mission types" leak into the ranking | **checked 2026-09-02** — every consequence is already handled and now guarded by a test; what is left is the architecture, not a defect |
-| Baro's item-level marker still over-claims, and now there is a number for it | the relic half shipped 2026-09-04 and the "how often" question is settled from the wiki's own per-visit history — 271 of 313 visits carry no relic at all |
+| ~~Baro's item-level marker still over-claims, and now there is a number for it~~ | **settled and shipped 2026-09-05** — the marker is a badge, the bucket is his live shelf, and the seven he is not selling are vaulted; `PROJECT.md §7` |
 | What the misses are worth, in Ducats | session |
 | What the misses are worth in Platinum, from warframe.market | session — the owner's, 2026-08-27; a new source tier, and the percentile needs settling |
 | A concentrated farm finishes a relic sooner than a diluted one | session — needs a size chosen by hand |
@@ -207,12 +207,12 @@ observation rather than a precondition.
 | The rest of the player facts the header could hold | session — the rank itself shipped 2026-08-26 |
 | A priority flag on the farm list | session |
 | The deployed site shows no fissures for hours at a time | session — what is left of the owner's 2026-09-02 report once the Steel Path half shipped (`PROJECT.md §7`); 31 published, all expired, 28 running. Decide *build faster* vs *the page reads a live feed* first |
-| Kavasa Prime Collar's search rows stutter its name | small — the only item of 167 whose part names carry the item name |
-| The server's own 404 page violates the CSP it sends | small — an inline `style` its own `style-src 'self'` blocks |
+| ~~Kavasa Prime Collar's search rows stutter its name~~ | **finished 2026-09-05** — the search rows already used `partLabel`; the *Still needed* rows did not, and now do |
+| ~~The server's own 404 page violates the CSP it sends~~ | **fixed 2026-09-04**, recorded below the same day; this row outlived it |
 | ~~*Short on Void Traces?* becomes *Capped Void Traces*, and the logic with it~~ | **shipped 2026-09-05** — on means capped, default off, bonus lives on the off side; `PROJECT.md §7` |
 | ~~The two Baro badges should filter differently from each other~~ | **shipped 2026-09-05** — the Baro box answers for what he holds now, the rest need *Vaulted* too; `PROJECT.md §7` |
 | The forms are too wordy, and *Effort (optional)* changes its rows | **part done 2026-09-05** — the traces tooltip is down 47%; the *Effort* trim, and the unit an unranked row would print, are what is left |
-| The *Vaulted* count includes eight Primes it cannot reveal on its own | small — fallout of the Baro filter rule; the Baro number was fixed and the symmetric half measured wrong, so it was cut rather than shipped unexplained |
+| ~~The *Vaulted* count includes eight Primes it cannot reveal on its own~~ | **withdrawn 2026-09-05 — it never did.** `vaulted` is a fallback bucket, not a flag-driven one, so those eight carry `["baro"]` alone; `PROJECT.md §7` |
 
 ### One refactor
 
