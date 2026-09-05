@@ -21,7 +21,9 @@ was ever going to:
 | ~~The freshness fingerprint asks DE directly~~ | **fixed 2026-09-04**, same day it was reported; reasoning in `PROJECT.md §7` | done |
 | ~~The scheduled task steals focus every ten minutes~~ | **fixed 2026-09-04** with `conhost --headless`; reasoning in `PROJECT.md §6` | done |
 | ~~An anchor for the ten-minute refresh, from the data rather than a grid~~ | **decided and shipped 2026-09-05**: no derived schedule, but the grid moved two minutes off the hour; reasoning in `PROJECT.md §7` | done |
-| The daily FULL build's anchor is not being delivered | found while answering the above — GitHub ran that cron on none of the six days visible; the remedy spends build minutes | owner's call |
+| ~~The daily FULL build's anchor is not being delivered~~ | found and **fixed 2026-09-05** on the owner's direction: `-DispatchRemote` installs a second daily job for it; reasoning in `PROJECT.md §7` | done |
+| Does a missed daily task really run on the next boot? | the `-StartWhenAvailable` fallback is documented and set, not measured — one field to read the first morning the machine was off at 18:07 | nil |
+| Two battery defaults were never examined | `DisallowStartIfOnBatteries`/`StopIfGoingOnBatteries` shipped True since the script was written; **overridden 2026-09-05**. Invisible here — this machine is a desktop | done |
 | Baro's relic should live only while he is on the relay | **decided and shipped 2026-09-04**; reasoning moved to `PROJECT.md §7` | done |
 | Vendor `ItemType` paths have a general rule, and we found one case of it | reference read from two MIT repos; nothing copied, pending approval | note |
 
@@ -207,6 +209,10 @@ observation rather than a precondition.
 | The deployed site shows no fissures for hours at a time | session — what is left of the owner's 2026-09-02 report once the Steel Path half shipped (`PROJECT.md §7`); 31 published, all expired, 28 running. Decide *build faster* vs *the page reads a live feed* first |
 | Kavasa Prime Collar's search rows stutter its name | small — the only item of 167 whose part names carry the item name |
 | The server's own 404 page violates the CSP it sends | small — an inline `style` its own `style-src 'self'` blocks |
+| ~~*Short on Void Traces?* becomes *Capped Void Traces*, and the logic with it~~ | **shipped 2026-09-05** — on means capped, default off, bonus lives on the off side; `PROJECT.md §7` |
+| ~~The two Baro badges should filter differently from each other~~ | **shipped 2026-09-05** — the Baro box answers for what he holds now, the rest need *Vaulted* too; `PROJECT.md §7` |
+| The forms are too wordy, and *Effort (optional)* changes its rows | **part done 2026-09-05** — the traces tooltip is down 47%; the *Effort* trim, and the unit an unranked row would print, are what is left |
+| The *Vaulted* count includes eight Primes it cannot reveal on its own | small — fallout of the Baro filter rule; the Baro number was fixed and the symmetric half measured wrong, so it was cut rather than shipped unexplained |
 
 ### One refactor
 
