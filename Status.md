@@ -192,8 +192,8 @@ observation rather than a precondition.
 |---|---|
 | Digital Extremes 403 the GitHub runner | **watching** — the defect is fixed and verified on CI; the 403 is frequent, so the deployed site's live feeds now lean on WFCD |
 | One Cambion Drift tier labels a different letter from the rest of its family | **checked 2026-09-02** — not a misfile; the letter is per tier and the family split is an approximation. Costs nothing today: that tier carries no relic |
-| The page tests flake in a full run and pass on their own | watching — a third occurrence 2026-09-04 named `ERR_NO_BUFFER_SPACE`, the first evidence pointing at socket exhaustion rather than timing |
-| A backend refresh finds new fissures and the ranking does not move | session — the deliberate half of this is the hard half |
+| `api_events` was refused by its ceiling once, the day before Plague Star | **watching, 2026-09-08** — the fetcher saw `Content-Length: 131,072` against a 32,768 ceiling and reused the cache (0 min old, nothing lost). Did not reproduce on the next build, and the endpoint measures 1,482 bytes with 1 event and answers chunked when gzip is asked for, so it was not the body. Read a ceiling line as *raise the number*, but there is nothing to raise it against yet |
+| The page tests flake in a full run and pass on their own | watching — **fourth occurrence 2026-09-08**, `ERR_NO_BUFFER_SPACE` again, on `page.goto`. Two in a row now name it, which is stronger evidence for socket exhaustion than for timing |
 | A vaulted relic on a Prime you *can* farm another way is still hidden | **half shipped 2026-09-02** — the list now says how many it is hiding; the *"I have vaulted relics"* switch is still undecided |
 | The rest of the player facts the header could hold | session — the rank itself shipped 2026-08-26 |
 | A priority flag on the farm list | session |
