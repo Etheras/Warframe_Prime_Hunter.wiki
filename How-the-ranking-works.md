@@ -231,19 +231,30 @@ on `visibilitychange`. The array is spliced in place because both pages took a
 reference to it at load; `shared.js` normalises it to an array first, so a build old
 enough to have no fissure list cannot leave a page holding a private empty one.
 
-**Same origin, and that is the whole design.** It is fetched from wherever the page
-was served and never from `api.warframestat.us`, so `connect-src 'self'` stays a
-true statement about this site and nobody reading it appears in a third party's
-logs. Keeping the data current is the scheduled build's job — locally and in CI,
-both on ten minutes — and this file is only how that answer reaches a page which is
-already open. It fails silently on `file://`, in the bundled single file, and on any
-server that does not carry it, which is the same safe direction the list already
-fails in: it can go out of date, it cannot invent a fissure.
+**Same origin, and that was the whole design — until it was not enough.** The
+file is still written, still served and still read, and it fails silently on
+`file://`, in the bundled single file, and on any server that does not carry it,
+which is the same safe direction the list already fails in: it can go out of
+date, it cannot invent a fissure. What changed on **2026-09-08** is that it
+stopped being the *only* source, because re-reading a stale file more often
+cannot make it younger. See *The page reads its own fissure feed* below.
 
-**Badges only, deliberately.** The fold uses a live fissure to choose which of
-several identical nodes to name. Re-running that on a refresh would rename rows
-under whoever is reading them, for a reason that expires within the hour — the same
-call as never letting a fissure into the score.
+**"Badges only, deliberately" until 2026-09-01, and this sentence outlived it by
+a week.** It said the fold must not re-run on a refresh, because renaming rows
+under a reader for a reason that expires within the hour was the same call as
+never letting a fissure into the score. That was reversed: `tick` in `plan.js`
+calls `render()` whenever `ROT.clockStamp` moves, so a refresh that finds a
+fissure re-ranks, and a page test asserts the ranked figures move rather than
+only the badge. What survived of the original worry is narrower and is still
+enforced — the re-rank is **held while the reader is typing in a form**
+(`typingInForm`), which is the case the objection was really about.
+
+Recorded because of *how* it was found rather than that it was wrong. On
+2026-09-08 three separate notes said this feature did not exist while the code
+had shipped it a week earlier, and this is the fourth. **The backlog and the
+source agreed with each other and both were wrong**, which is the one
+configuration no check catches — a note written from the code is not
+corroboration of the code. Check the code.
 
 ## Effort is the player's to give, and blank until they do
 

@@ -20,6 +20,14 @@ other becomes an automatic fallback.
 | `/pc/vaultTrader`, `/pc/fissures`, `/pc/syndicateMissions`, `/pc/events` on `api.warframestat.us` | **Fallback only** since 2026-08-27, and unused on a healthy build | Kept rather than deleted: they normalise the same document, and they can name the Proxima nodes DE's export omits. All four were 404 from 2026-08-24 |
 | `drops.warframestat.us` | Fallback drop data | Only used if the official page fails or parses thin |
 | `cdn.warframestat.us/img` | Item artwork | The wiki's own images are Cloudflare-protected (§7) |
+| [`api.warframe.market`](https://api.warframe.market) `/v1/tools/ducats` + `/v2/items` | **Platinum only** — what a spare part trades for. A badge, and the second key of the tie-break | A third tier, neither DE nor WFCD, added 2026-09-08. Joined on `gameRef`, DE's own path. Declares **no `Cache-Control`**, so its 24h window is chosen rather than read — the only source where that is true. `NOTICE.md` has their published rules |
+
+**The reader's browser is a source too, and it is the only one not in that
+table.** Since 2026-09-08 the page polls `api.warframestat.us/pc/fissures`
+itself, every two minutes, so the live fissure list is WFCD's rather than DE's
+regardless of what the build used. That splits the provenance and §7 says so
+under *The page reads its own fissure feed*; every other row above describes what
+the **build** contacts.
 
 `meta.dropSource` in the payload records which drop source actually served the
 build, and the sidebar footer shows it.
