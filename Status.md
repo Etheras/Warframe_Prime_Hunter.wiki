@@ -12,20 +12,15 @@ true; the cadence row changed shape and the Mastery Rank row shipped.
 Titles are given verbatim so they can be grepped — each one is a `###` heading
 further down, where the reasoning lives.
 
-**Five rows added 2026-09-04**, under *Findings of 2026-09-04*. Three came from
-the owner watching the thing run for two days, which found what no local suite
-was ever going to:
+**Five rows were added 2026-09-04**, under *Findings of 2026-09-04*, three of
+them from the owner watching the thing run for two days — which found what no
+local suite was ever going to. **Four have since shipped and been deleted**
+rather than ticked, per the rule at the top of this file. One is left, and it is
+not code:
 
 | Entry | What it is | Size |
 |---|---|---|
-| ~~The freshness fingerprint asks DE directly~~ | **fixed 2026-09-04**, same day it was reported; reasoning in `PROJECT.md §7` | done |
-| ~~The scheduled task steals focus every ten minutes~~ | **fixed 2026-09-04** with `conhost --headless`; reasoning in `PROJECT.md §6` | done |
-| ~~An anchor for the ten-minute refresh, from the data rather than a grid~~ | **decided and shipped 2026-09-05**: no derived schedule, but the grid moved two minutes off the hour; reasoning in `PROJECT.md §7` | done |
-| ~~The daily FULL build's anchor is not being delivered~~ | found and **fixed 2026-09-05** on the owner's direction: `-DispatchRemote` installs a second daily job for it; reasoning in `PROJECT.md §7` | done |
 | Does a missed daily task really run on the next boot? | the `-StartWhenAvailable` fallback is documented and set, not measured — one field to read the first morning the machine was off at 18:07 | nil |
-| Two battery defaults were never examined | `DisallowStartIfOnBatteries`/`StopIfGoingOnBatteries` shipped True since the script was written; **overridden 2026-09-05**. Invisible here — this machine is a desktop | done |
-| Baro's relic should live only while he is on the relay | **decided and shipped 2026-09-04**; reasoning moved to `PROJECT.md §7` | done |
-| Vendor `ItemType` paths have a general rule, and we found one case of it | reference read from two MIT repos; nothing copied, pending approval | note |
 
 **A row was added on 2026-08-26 and deleted on 2026-08-27**, in the same two days
 that produced it: *The standalone runs both pages' wiring twice, and it shows*
@@ -139,9 +134,6 @@ Five things worth carrying forward, because none was in the findings:
 | Entry | Size |
 |---|---|
 | A backup import will read a file of any size **[settled — declined 2026-08-26]** | not open — re-filed unchanged by the second review; the answer is in `PROJECT.md §7` |
-| ~~`gunzip_capped` turns a refused download into a short one~~ | **code fixed 2026-09-02, pinned 2026-09-05** — it was repaired the day it was found and nothing asserted it; four cases now do |
-| ~~The wiki-permissions test matches spellings, not the property it names~~ | **fixed 2026-09-04**, recorded below the same day; this row outlived it |
-| ~~The pin count in `dependabot.yml` was stale the day it was written~~ | **fixed 2026-09-05** — eleven lines, all pinned, seven distinct actions |
 
 ### The worldstate is already cached, and barely read
 
@@ -152,8 +144,6 @@ What is left of the entry is two fields and a warning about one of them.
 | Entry | What is left | Size |
 |---|---|---|
 | The worldstate publishes far more than the two fields we read | `type` (with a trap in it) and `rewardPoolDrops` as a cross-check | session |
-| ~~Varzia's shelf is published outright, and we infer it instead~~ | **found and shipped 2026-09-05** — the rows are read first, the convention is the fallback; `PROJECT.md §7` | done |
-| ~~`flags.resurgence` misses a Prime whose path is a codename~~ | **found and shipped 2026-09-05** — resolving the manifest recovers Euphona Prime, live now, and Cobra & Crane on the previous rotation | done |
 | Baro's actual stock is published, and never read | **read 2026-09-04: 41 rows, one relic — `Axi M5`, resolved first-party.** No longer blocked on a window; what is left is whether to build it | session |
 
 ### Model and ranking
@@ -165,7 +155,6 @@ What is left of the entry is two fields and a warning about one of them.
 | `The Perita Rebellion` is a time box, and the model has no clock for it | **tried and reverted** — the obvious fix halves the default case; left as it is on purpose |
 | `RUN_OVERHEAD` is two *rewards* on a node where a reward is two zones | small — no effect today, left open on purpose |
 | Our four invented "mission types" leak into the ranking | **checked 2026-09-02** — every consequence is already handled and now guarded by a test; what is left is the architecture, not a defect |
-| ~~Baro's item-level marker still over-claims, and now there is a number for it~~ | **settled and shipped 2026-09-05** — the marker is a badge, the bucket is his live shelf, and the seven he is not selling are vaulted; `PROJECT.md §7` |
 | What the misses are worth, in Ducats | session |
 | What the misses are worth in Platinum, from warframe.market | session — the owner's, 2026-08-27; a new source tier, and the percentile needs settling |
 | A concentrated farm finishes a relic sooner than a diluted one | session — needs a size chosen by hand |
@@ -207,17 +196,8 @@ observation rather than a precondition.
 | A backend refresh finds new fissures and the ranking does not move | session — the deliberate half of this is the hard half |
 | A vaulted relic on a Prime you *can* farm another way is still hidden | **half shipped 2026-09-02** — the list now says how many it is hiding; the *"I have vaulted relics"* switch is still undecided |
 | The rest of the player facts the header could hold | session — the rank itself shipped 2026-08-26 |
-| ~~Targeted Aya is worth 100% and still cannot be a reason to go anywhere~~ | **shipped 2026-09-06**, the day it was reported — the guard is conditional on `ayaTargeting` now, and the reported screen went from 0 places to run to 46; `PROJECT.md §7` | done |
-| ~~One Baro relic sends the stranded message to the trade-only branch~~ | **fixed 2026-09-06** — the branch asks `resurgence \|\| isBaro` and there are three wordings; `PROJECT.md §7` | done |
-| ~~When Baro leaves, the same list claims its relics drop~~ | **fixed 2026-09-08** — `flags.baro` is out of the `stranded` condition; `buyable` already asked the live question. Seven Primes get their crack list back for the twelve days a fortnight he is away; `PROJECT.md §7` | done |
 | A priority flag on the farm list | session |
 | The deployed site shows no fissures for hours at a time | **decided 2026-09-05 — the page reads a live feed.** The owner is opting out of the dispatch as an architecture, though it measured well. WFCD is CORS-open at `max-age=120` and DE is not open to a browser at all, so the source and the poll rate are both settled. Size: session; the dispatch stays until the feed runs |
-| ~~Kavasa Prime Collar's search rows stutter its name~~ | **finished 2026-09-05** — the search rows already used `partLabel`; the *Still needed* rows did not, and now do |
-| ~~The server's own 404 page violates the CSP it sends~~ | **fixed 2026-09-04**, recorded below the same day; this row outlived it |
-| ~~*Short on Void Traces?* becomes *Capped Void Traces*, and the logic with it~~ | **shipped 2026-09-05** — on means capped, default off, bonus lives on the off side; `PROJECT.md §7` |
-| ~~The two Baro badges should filter differently from each other~~ | **shipped 2026-09-05** — the Baro box answers for what he holds now, the rest need *Vaulted* too; `PROJECT.md §7` |
-| The forms are too wordy, and *Effort (optional)* changes its rows | **wording done 2026-09-05**, visible prose down 89%. What is left is **decided and unbuilt**: a saved value for an unranked type must stop counting — measured to flip the whole list to per-minute ranking from a row nobody can see. Size: small |
-| ~~The *Vaulted* count includes eight Primes it cannot reveal on its own~~ | **withdrawn 2026-09-05 — it never did.** `vaulted` is a fallback bucket, not a flag-driven one, so those eight carry `["baro"]` alone; `PROJECT.md §7` |
 
 ### One refactor
 
