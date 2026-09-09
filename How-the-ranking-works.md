@@ -227,7 +227,9 @@ could only ever *lose* badges: it re-reads a list fixed at page load, so it reti
 fissures as they close and never hears about one that opened since. `build_data.py`
 now also writes **`data/fissures.json`** — the same list on its own, four kilobytes
 beside a 1.9 MB payload — and `shared.js` re-reads it every ten minutes, on load, and
-on `visibilitychange`. The array is spliced in place because both pages took a
+on `visibilitychange`. **Since 2026-09-08 that poll is the fallback rather than the
+mechanism**, and it stands down while the live feed is answering; the entry below has
+the precedence rule. The array is spliced in place because both pages took a
 reference to it at load; `shared.js` normalises it to an array first, so a build old
 enough to have no fissure list cannot leave a page holding a private empty one.
 

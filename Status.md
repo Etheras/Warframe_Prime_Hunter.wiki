@@ -89,10 +89,19 @@ looked. So the preparation is the part with a deadline:
   Then put the real tag into `EVENT_TAGS` as a fact. **Do not guess it now** — a
   wrong tag matches nothing and reads as "not running", which is the exact
   failure the empty map exists to avoid.
-- **Capture the whole entry, not the answer. — the one thing still to do, and
-  it is not automatic.** `maximumScore`, `interimSteps` and `rewards[]` are read
-  and dropped; nothing keeps them. Run both of these while the event is live and
-  paste the output into `PROJECT.md`:
+- **Capture the whole entry, not the answer — done for a Ghoul Purge on
+  2026-09-09, still open for Plague Star.** A Ghoul Purge was live and both
+  shapes are pasted into `PROJECT.md §7`, along with what they settled: there
+  are **two** event shapes rather than one (`maximumScore` is `null` and
+  `interimSteps` is `[]` on a recurring alert — those belong to the scored
+  *Operation* shape), and DE's real `Desc` path is
+  `/Lotus/Language/GameModes/RecurringGhoulAlert`, which is **not** what the
+  invented fixture guessed. That value is now pinned in `test_build.py`.
+
+  Plague Star is the one still to take, and it is likely to be the shape that
+  carries *both* — a scored operation delivered through bounties — so it is not
+  a duplicate of the capture already made. Run both while it is live and paste
+  into `PROJECT.md`:
 
   ```bash
   curl -s https://api.warframe.com/cdn/worldState.php | python -c "import json,sys;d=json.load(sys.stdin);print(json.dumps([g for g in d.get('Goals',[]) if 'plague' in json.dumps(g).lower()],indent=2))"
@@ -103,8 +112,14 @@ looked. So the preparation is the part with a deadline:
 
   Both, not one: DE's `Goals` is the source `from_chain` asks first and its
   `Desc` is an internal path, while WFCD's is prose — the two shapes are the
-  thing worth having side by side, and the first is the one no test has ever
-  seen for this event.
+  thing worth having side by side.
+
+  **And `Goals` is the field, not `Events`.** Searching the worldstate for
+  "plague" on 2026-09-09 returned five hits and not one was an event: they are
+  `Events[20].Messages[*]`, a news item titled *"Operation: Plague Star
+  Returns!"* posted 09-02. Its `EventEndDate` is 2026-09-23T00:00:00Z, so DE
+  publish the end date in the news feed days before the Goal exists — useful as
+  an early warning, and a trap for anyone grepping.
 - ~~**Check the detection actually fires.**~~ **Our half is verified, 2026-09-08,
   a day early and by staging.** A live window planted on `meta.bounties.events`
   put **both** gated rows into the ranking with *Include event nodes* still
