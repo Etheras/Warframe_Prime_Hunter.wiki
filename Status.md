@@ -225,6 +225,11 @@ curl -s https://etheras.github.io/Warframe_Prime_Hunter/data/prime-data.json | p
    candidates are `parts: only the items DE do not publish fall back` and the two
    `wiki coverage:` checks. Those fire if the wiki files Corufell under a section
    we do not know, or if a name needs `NAME_ALIASES`.
+   **Read CI's own answer first.** Since 2026-09-11 every run ends with *Check the
+   payload about to be published* — the same checks, against the payload that
+   actually shipped — and it only warns until this entry has been read. Its
+   `::warning::` on the runs of the 23rd is the deployed half of this question,
+   and *The payload gate only warns* (below) is waiting on the answer.
 
 **Suspected weak spots, from reading the code on 2026-09-10 — none of them seen
 to fail yet:**
@@ -245,10 +250,11 @@ to fail yet:**
   `collect_prime_items` (`official.py:461`) skips any `productCategory` missing
   from `PRODUCT_CATEGORY`, with no log line. Only the wiki route's category check
   would notice.
-- **The Kavasa pin cannot tell "too new" from "broken".** `test_build.py:841`
-  expects exactly `["Kavasa Prime Collar"]`, so a build that catches a Prime
-  before DE's recipes arrive fails it. It may need to exempt `isNew` items — a
-  candidate, not a decision.
+- **The Kavasa pin cannot tell "too new" from "broken".** The check `parts: only
+  the items DE do not publish fall back` expects exactly `["Kavasa Prime Collar"]`,
+  so a build that catches a Prime before DE's recipes arrive fails it. The owner
+  chose on 2026-09-11 to exempt new Primes once the payload gate blocks; what
+  "new" means is that entry's open question (*The payload gate only warns*).
 
 **Then:** write each real flaw up as its own `###` entry, with its evidence, and
 the owner decides which get fixed. Delete this entry once that is done: the
