@@ -143,7 +143,7 @@ to fail yet:**
   reach DE, dispatch `full=true` when it sees the export hash move. Not designed.
 - **Parts from the drop-table fallback carry no quantity and no Ducats.**
   `catalogue.parts_from_droptables` builds `itemCount: None` with no `ducats`
-  key (`catalogue.py:83`), and `needOf` in `model.js` reads a missing quantity
+  key, and `needOf` in `model.js` reads a missing quantity
   as 1, so a part that needs two would read as needing one. This only bites if
   DE's recipes and WFCD's list both miss the item.
 - **A new weapon class disappears from the export route without a word.**
