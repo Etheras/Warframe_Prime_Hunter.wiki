@@ -88,7 +88,7 @@ can be attributed:
 
 - `vaultSoon` flags the two oldest farmable releases: **Xaku Prime, Trumna Prime,
   Quassus Prime** (2024-11-13) and **Lavos Prime, Cedo Prime, Dual Zoren Prime**
-  (2025-02-12). If the cadence comment at `build_data.py:2096` is right — each
+  (2025-02-12). If the cadence comment beside `vaultSoon` in `build_data.py` is right — each
   Prime Access vaults the release from seven earlier — the first three go on the
   23rd.
 - No item has `isNew`. Every part has an `itemCount`. Four parts have no `ducats`.
@@ -107,7 +107,7 @@ curl -s https://etheras.github.io/Warframe_Prime_Hunter/data/prime-data.js | pyt
    carried them first (light or full; dispatch, cron or push) and how long after
    release.
 2. **By which route?** `isNew: true` means DE's Public Export listed the item
-   before the wiki page did (`build_data.py:1729`). Did the wiki route take over
+   before the wiki page did — it is `fromExport`, in `build_data.py`. Did the wiki route take over
    later, and after how long?
 3. **Are the parts right?** Names, quantities and Ducats against the wiki, and
    against the baseline above.
@@ -147,7 +147,7 @@ to fail yet:**
   as 1, so a part that needs two would read as needing one. This only bites if
   DE's recipes and WFCD's list both miss the item.
 - **A new weapon class disappears from the export route without a word.**
-  `collect_prime_items` (`official.py:461`) skips any `productCategory` missing
+  `collect_prime_items` (in `official.py`) skips any `productCategory` missing
   from `PRODUCT_CATEGORY`, with no log line. Only the wiki route's category check
   would notice.
 - **The Kavasa pin cannot tell "too new" from "broken".** The check `parts: only
