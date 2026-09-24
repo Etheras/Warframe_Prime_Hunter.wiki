@@ -169,9 +169,189 @@ to fail yet:**
   chose on 2026-09-11 to exempt new Primes once the payload gate blocks; what
   "new" means is that entry's open question (*The payload gate only warns*).
 
+**Read early, read-only, on 2026-09-23 at about 15:15Z, at the owner's request.**
+This does not replace the 24th. It records a measurement that would not have kept
+until then. Nothing had arrived on either side, and question 2 already has half
+its answer: the export route could not deliver at all. That is now fixed on
+this machine only, owner's decision, together with the related defects found
+that afternoon and the next morning. See *The Citrine-day fixes run locally
+only — push them once the Citrine test is read and the light build's cost is
+settled*, below, and
+`PROJECT.md §7` for the measurements. So from 2026-09-23 the local build is
+**not** unaided and the deployed one still is: question 6 compares a fixed
+pipeline with an unfixed one. The deployed side still ignores a CDN's `Age`, so
+to learn when **DE** updated the drop table, read its `Last-Modified` directly:
+it was 15:13:21Z. Plague Star left as predicted in both payloads:
+`bounties.events` kept its key and lost `activation`, `expiry`, `tag` and `fee`.
+
+**What the fixed local build showed at 16:03Z on the 23rd**, after one network
+build run by hand at the owner's request. The deployed site had none of this at
+the time.
+
+- **Questions 1 and 2:** all three arrived by the export route, `isNew: true`, in
+  the expected categories, with none of the accessories. The wiki's Prime page
+  still did not list them.
+- **When DE's sources moved:** export files at 14:13:57Z, export index at
+  15:03:01Z, drop table at 15:13:21Z. That is 76 seconds after the 15:12Z local
+  build had fetched the old table.
+- **Question 4:** eleven new relics dropping, so all three items are farmable
+  with four relics each. Fifteen relics stopped dropping. The changelog reads
+  *Vaulted (4): Akbronco Prime, Quassus Prime, Trumna Prime, Xaku Prime*. So the
+  cadence comment's three went, plus **Akbronco Prime, which nobody predicted**
+  and whose flags now read `permanent` rather than vaulted.
+- **Xaku, Trumna and Quassus read `farmable: false` with `vaulted: false`.** The
+  `vaulted` flag comes from sources that have not caught up. How the page
+  presents that combination is worth a look on the 24th.
+- **Question 3:** all twelve parts had no quantity and no Ducats, because the
+  relic link came only from WFCD's item record, which did not list them.
+  **Fixed locally on the 24th**: the local payload now carries DE's counts and
+  Ducats. See `PROJECT.md §7`, *A part's relics come from DE's drop table when
+  WFCD have not indexed it*.
+- **Question 5:** no artwork on any of the three, for the same reason and fixed
+  in the same change. No `plat` either, which is a supported state.
+- **Question 6, read at 06:52Z on the 24th:** the deployed payload still had
+  167 items and 763 relics, no Citrine, and Xaku, Trumna and Quassus Prime still
+  farmable. That is the pre-Citrine drop table, 15.5 hours after DE changed it.
+  **WFCD are not the cause.** The runner reaches `www.warframe.com` and
+  `content.warframe.com` (both 200 in CI's own probe), and the deployed build
+  reads items and relics from DE exactly as the local one does. What holds it
+  back is the cache windows, which are fixed locally only. From WFCD the
+  deployed side takes the live feeds (the worldstate, because DE 403 the runner)
+  and each part's relic link. The local side has taken the relic link from DE's
+  table since the 24th whenever WFCD lack it.
+- **Question 7:** against this local payload, three built-payload checks were
+  red and every code test passed.
+  - `parts: every one agrees with DE's own manifests` and `platinum: every
+    Prime-part reward row carries ducats` were both the parts flaw in question
+    3. Both have been green against the local payload since that fix on the
+    24th, which leaves the next check as the only red one.
+  - `platinum: every Prime-part reward row carries plat` failed because
+    warframe.market has not listed the parts yet. The docs call a missing `plat`
+    a supported state, so **this check cannot pass on release day for any new
+    Prime**. It is the same shape as the Kavasa pin, and the payload gate will
+    need the same exemption.
+  - The Kavasa pin itself, `parts: only the items DE do not publish fall back`,
+    stayed green, because these parts fell back to the drop table and not to
+    WFCD's list.
+
 **Then:** write each real flaw up as its own `###` entry, with its evidence, and
 the owner decides which get fixed. Delete this entry once that is done: the
 observation belongs in those entries, not here.
+
+### The Citrine-day fixes run locally only — push them once the Citrine test is read and the light build's cost is settled
+
+**Made 2026-09-23 and 24, and deliberately not pushed — owner's decision.** Each
+has its own `PROJECT.md §7` entry:
+
+- **DE's export manifests had been frozen since 27 August.** The cache checked a
+  year-long window against the file name, when that window belongs to a hashed
+  URL. See *A freshness window belongs to the URL it was declared for*.
+- **A drop-table change the fingerprint saw could be built from the old body**
+  and then not fetched again for days. See *A body is not fresh once its HEAD
+  has seen a newer version*.
+- **A CDN's `Age` was never counted**, which held the drop table's HEAD 17.7
+  hours past DE's window on release day. See *A CDN's `Age` counts against
+  `max-age`*.
+- **WFCD's item data was not fingerprinted**, so nothing noticed WFCD catching
+  up after a patch. See *WFCD's item data is part of the fingerprint*. This one
+  and the `Age` fix were chosen instead of moving the build time, which the
+  owner had asked about.
+- **A part's relic link and an item's artwork came only from WFCD's item
+  record**, which lagged DE by fourteen hours and more, so a new Prime shipped
+  with no quantities, no Ducats and no picture. See *A part's relics come from
+  DE's drop table when WFCD have not indexed it*.
+
+The local scheduled build runs all of them from this working tree. CI builds
+`main` from GitHub and has none of them, so the two sides can be compared.
+
+**Two things will look odd locally and are expected.** The `Age` fix only
+applies to windows written after it, so the drop-table HEAD fetched at 09:12Z on
+the 23rd keeps its full day and is next asked at 09:12Z on the 24th. And the
+first ten-minute run after the WFCD fix is a network build, because the saved
+signature has no `itemsApi` key yet. How promptly WFCD are caught also depends
+on the cadence: ten minutes today, 150 if *The refresh task still runs every ten
+minutes* is settled towards the default.
+
+**Before it is pushed:**
+
+1. **The Citrine reading on the 24th**, which is the comparison this split
+   exists for.
+2. **The light CI build would re-download changed manifests on every run.** It
+   restores the cache read-only and never saves one. So once DE's index moves,
+   every light run until the next full build finds the new hashes missing and
+   asks for them again. With a light run every ten minutes, that could be a
+   hundred-odd downloads of files DE said to keep for a year. The seven
+   manifests' compressed size has not been measured. Options include a light
+   build saving the cache when a manifest changed, or leaving manifests to the
+   full build. Not designed.
+3. **The first network build after the fixes asks every windowed source once**,
+   because a cache from before them has no `.url` recorded. On CI that is the
+   first full build after the push. Expected and harmless, but it shows up in
+   the logs as a burst.
+4. **Check that DE's GET and HEAD agree on `Last-Modified`** once the HEAD is
+   next asked, at 09:12Z on the 24th. Compare `official_droptables.gz.lastmod`
+   (15:13:21Z) with `head_droptables`. Only a HEAD *later* than the body refuses
+   the window, so a HEAD that lags is harmless. A HEAD that is persistently
+   ahead of what the GET returns would still re-download the body on every
+   network build.
+
+**On the deployed side, still unfixed, predicted and not yet seen:** when the
+wiki route brings Citrine in, its parts will come from WFCD's list or the
+drop-table fallback instead of DE's recipes. That turns `parts: only the items
+DE do not publish fall back` red, for a reason the Kavasa pin was never meant to
+catch.
+
+### WFCD's worldstate can go stale behind a 200, and the deployed site takes it as fresh
+
+**Found 2026-09-24 at 07:13Z**, while looking at the owner's idea of watching
+WFCD's `/heartbeat` and `/pc` for outages when the data does not refresh.
+Measured between 07:13Z and 07:15Z:
+
+- **DE's worldstate:** `Time` 47 seconds old, current.
+- **WFCD's `/pc`:** `timestamp` 05:43:48Z, about 90 minutes old, served as a
+  Cloudflare `HIT` under `max-age=120`.
+- **WFCD's `/pc/fissures`, the build's `FISSURES`:** 33 fissures, **every one
+  already expired**. The earliest had expired at 05:49Z.
+- **WFCD's `/heartbeat`:** `200 {"message":"Success"}` throughout.
+- **The deployed payload built at 07:12Z:** `meta.feeds` says `proxy` for all
+  four feeds, `meta.stale` is empty, and there are no fissures at all. Nothing
+  told the reader.
+
+**Why.** `from_chain` in `build_data.py` takes any non-empty answer from WFCD as
+good. The content-age judgement, `WORLDSTATE_MAX_AGE` against DE's `Time`,
+exists only on DE's side. The deployed build takes all four live feeds from WFCD
+because DE 403 the runner, so the site the owner uses depends entirely on WFCD's
+freshness, and nothing checks it. *Zero fissures is normal* is exactly what
+hides it. The page's own live poll reads WFCD's fissures directly, so it gets
+the same stale list.
+
+**`/heartbeat` is not the signal.** It says the app answers, not that its data
+moves: it said *Success* through this whole outage. The signal is `/pc`'s
+`timestamp`. That is the same content-age question the build already asks of DE,
+with the same 15-minute ceiling, and it costs one request of about 28 KB
+compressed, inside WFCD's own `max-age=120`.
+
+**Shape, not designed:** judge WFCD's answer by `/pc`'s `timestamp`. Past the
+ceiling, treat it as a miss and fall through to our own cached copy, and flag it
+stale with a reason the banner can state, for example *"WFCD's copy is 90
+minutes old"*. The feed log could record WFCD's age per build, to measure how
+often this happens. Not yet known: how long this outage lasted.
+
+### Confirm WFCD's component shape when `warframe-status` next releases
+
+**Found 2026-09-24.** `warframe-items` v1.1276.0 moved every item's `components`
+to bare references into a separate catalog (PR #992). `api.warframestat.us` is
+expected to keep serving the expanded shape: the package expands references by
+default, and `warframe-status` keeps that default. Nothing has been served in
+the new version yet, because `warframe-status` has not released since 13:23Z on
+2026-09-22. On its first release, read one item's `components` from the API and
+check they still carry `name` and `drops`.
+
+**What is at stake is small now.** The relic link falls back to DE's drop table
+for any part WFCD do not name (`PROJECT.md §7`, *A part's relics come from DE's
+drop table when WFCD have not indexed it*, checked with a refs-only input). What
+would still break is **Kavasa Prime Collar**, the one item with no DE recipe,
+which reads WFCD's component names directly.
 
 ### The refresh task still runs every ten minutes, and `PROJECT.md §4` still argues for it
 

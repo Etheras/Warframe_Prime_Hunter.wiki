@@ -99,10 +99,10 @@ with or endorsed by Digital Extremes.
 
 | | |
 |---|---|
-| Primes catalogued | 167 (51 Warframes) |
-| Farmable right now | 35 |
+| Primes catalogued | 170 (52 Warframes) |
+| Farmable right now | 34 |
 | In Prime Resurgence | 6 |
-| Relics known | 763 (34 currently dropping) |
+| Relics known | 774 (30 currently dropping) |
 | Drop data from | official |
 
 Read from Digital Extremes' published drop tables, and rewritten here
