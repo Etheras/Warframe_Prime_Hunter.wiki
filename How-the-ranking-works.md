@@ -178,7 +178,9 @@ the row, its level, planet and demand badges differed too. Both pages pass the
 predicate now.
 
 One difference between them survives and is deliberate: the collection view counts
-**Void Storms** and the planner counts them only when *Include Railjack* is on.
+**Void Storms** and the planner counts them only when *Include Railjack* is on
+(**Superseded 2026-09-24**: the planner always counts them now. See *Three
+planner switches retired, and cache hunting is the one left*).
 That is not the two pages disagreeing about a group — this view never hides
 Railjack, since some live relics drop nowhere else, so a Railjack node the planner
 has excluded is not in its group to be named at all.
