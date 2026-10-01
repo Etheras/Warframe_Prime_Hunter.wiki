@@ -52,23 +52,6 @@ part's button leaves the list and the counter has nowhere to wrap. Correcting a
 mis-click there still means opening the item on the collection page — a property
 of a worklist, not of the click, and worth deciding on its own merits.
 
-### Xaku, Trumna and Quassus Prime read neither vaulted nor farmable
-
-**Seen on 2026-09-23 and 24, on the first builds with Citrine's drop table.**
-The rest of what that release taught is in `PROJECT.md §7`, from *A freshness
-window belongs to the URL it was declared for* onwards.
-
-All three read `farmable: false` and `vaulted: false`. `vaulted` comes from
-WFCD's item record, which lags DE. Check what the page shows for that
-combination, since neither the vaulted badge nor a farm route applies to it.
-**Still so on 2026-10-01** with a fresh item database and DE's relic links
-added to every part, so it is neither of the two causes fixed that day.
-
-The entry's other half, Akbronco Prime reading not farmable, was answered on
-2026-10-01: its parts had moved to relics DE published and WFCD never linked.
-`PROJECT.md §7`, *A part's relics are DE's drop table and WFCD's record
-together*.
-
 ### The errand switches on *How to crack them* do not sit well as pills
 
 **Owner, 2026-09-24**, on seeing the pills shipped: *Varzia* and *Trade* (and
@@ -100,26 +83,6 @@ every part, and any part WFCD do not name gets DE's relics alone (`PROJECT.md
 refs-only input was checked under the rule before it). What
 would still break is **Kavasa Prime Collar**, the one item with no DE recipe,
 which reads WFCD's component names directly.
-
-### A refused download goes stale on every build and fails nothing
-
-**Found 2026-10-01.** WFCD's item list went past its fixed ceiling and every
-build for about twenty days refused it and reused the copy of 2026-09-11. The
-only signal was the *Sanity-check the result* step's `::warning::`, on every
-run, which nobody is emailed about.
-
-**Rarer since the same day, not gone.** The ceiling is now five times the copy
-held (`PROJECT.md §7`, *A download may be five times the copy it replaces*), so
-a refusal takes a jump over 5x in one step — the largest on record is 2.3x. But
-a refused body still never becomes the next baseline, so a real jump that size
-would be refused on every build just as quietly, and the headroom canary that
-was meant to warn early went with the table.
-
-What would close it, for the owner to choose: have the payload gate fail when
-`meta.stale` names a catalogue source for longer than some number of days (the
-live feeds go stale for ordinary reasons and would be left out), or record a
-refusal beside the cache (a `.cache/<name>.refused` holding the refused size)
-and have the build say so louder than a warning.
 
 ### Not work
 
