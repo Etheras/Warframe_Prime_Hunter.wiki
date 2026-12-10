@@ -110,21 +110,19 @@ and deploying with the export flagged as older than the drop table, the two
 exact-name checks warning while it is. Relaying the index from the owner's PC is
 ruled out by the 2026-09-16 decision.
 
-### `node_modules` lost files on 2026-11-30, so every page test skips
+### A damaged Playwright install is reported as a missing one
 
 **Found 2026-12-10.** At 19:11 local on 2026-11-30, something outside the project
-deleted files from `node_modules` in the same minute as it deleted `.git/HEAD`,
-`description`, `info/exclude` and git's sample hooks. `playwright-core` lost
-`index.mjs`, `index.d.ts`, `README.md`, `LICENSE` and `NOTICE`, and `playwright`
-lost `LICENSE` and `NOTICE`. Without `playwright-core/index.mjs` the ES-module
-import fails, and `tests/test_pages.mjs` reports every test as skipped with
-*"Playwright is not installed"*. That reads like a missing tool, not a broken one,
-and the full run still exits 0.
+deleted files from `node_modules` in the same minute as it deleted `.git/HEAD`
+and git's stock files; what did it was never found. `playwright-core` lost
+`index.mjs`, the import in `tests/test_pages.mjs` failed, and every page test
+skipped as *"Playwright is not installed (npm install)"* while the full run
+still exited 0. `npm ci` restored the install on 2026-12-10.
 
-**To do:** `npm ci` from `package-lock.json`, which downloads the packages again,
-so it needs the owner's OK. Then run `node --test tests/test_pages.mjs`. The
-Chromium build lives outside the project and was not checked. The git side was
-repaired on 2026-12-10. What did the deleting was never found.
+**Still open:** a missing install and a broken one print the same reason,
+because any failed `import("playwright")` lands in one bare `catch`. Printing
+the import's own error beside the reason would have said which file was gone on
+the first run. A small change to `tests/test_pages.mjs`; the owner's call.
 
 ### Not work
 
